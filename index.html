@@ -98,6 +98,26 @@ input[type=range]{width:100%;accent-color:var(--bleu)}
 .modal .box p{margin:0 20px 18px;color:var(--txt2);font-size:14px}
 .modal .box button{display:block;width:100%;border:0;border-top:1px solid var(--sep);background:none;padding:13px;font-size:15px;cursor:pointer}
 .modal .box .rouge{color:var(--rouge);font-weight:700}
+#home{display:none;max-width:640px;margin:0 auto;padding:8px 16px 40px}
+body.accueil #home{display:block}
+body.accueil main,body.accueil .foot,body.accueil .steps,body.accueil #trash,body.accueil #back{display:none}
+body.accueil .bar{justify-content:center}
+#home .moi{display:flex;align-items:center;gap:14px;padding:14px 0 18px;border-bottom:1px solid var(--sep);margin-bottom:16px}
+#home .av{width:64px;height:64px;border-radius:50%;background:var(--nuit);display:flex;align-items:center;justify-content:center;font-family:Anton,Impact,sans-serif;color:#fff;font-size:24px;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--or)}
+#home .moi b{display:block;font-size:16px}
+#home .moi span{color:var(--txt2);font-size:14px}
+#home h2{font-size:15px;margin:0 0 10px}
+#home .mods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+#home .mods.impair .mod:last-child{grid-column:1/-1;min-height:120px}
+#home .mod{position:relative;border:0;border-radius:12px;background:var(--nuit);color:#fff;text-align:left;padding:42px 14px 14px;min-height:156px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;overflow:hidden}
+#home .mod .t{font-family:Anton,Impact,sans-serif;font-size:20px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+#home .mod .d{font-size:12.5px;color:#A9B4BB;margin-top:4px;line-height:1.3}
+#home .mod .tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:300px;background:var(--or);color:var(--nuit)}
+#home .mod.off{background:#EFEFEF;color:#8E8E8E;cursor:default}
+#home .mod.off .d{color:#A8A8A8}
+#home .mod.off .tag{background:#DBDBDB;color:#737373}
+#home .mod .bar2{position:absolute;top:0;left:0;right:0;height:4px;background:var(--or)}
+#home .mod.off .bar2{display:none}
 #toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);background:#262626;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:90%;text-align:center}
 #toast.on{opacity:1}
 .busy{position:fixed;inset:0;background:rgba(255,255,255,.8);display:none;align-items:center;justify-content:center;z-index:70;flex-direction:column;gap:12px;font-size:14px;color:var(--txt2)}
@@ -123,24 +143,29 @@ input[type=range]{width:100%;accent-color:var(--bleu)}
   <div class="steps"><i></i><i></i><i></i><i></i></div>
 </header>
 
+<div id="home">
+  <div class="moi"><div class="av">EM</div><div><b>Posts Émilie</b><span>Choisis le type de post à créer</span></div></div>
+  <div id="mods"></div>
+  <p class="hint" style="margin-top:14px">Les modules marqués « Bientôt » arrivent dans les prochaines versions.</p>
+</div>
 <main>
   <!-- 1. Première slide -->
   <section class="screen" data-title="Première slide">
     <div class="preview"><canvas id="pv1" width="1080" height="1350"></canvas></div>
     <div class="sec">
-      <h2>Tes traces Strava</h2>
-      <p class="hint">Ajoute une capture d'écran de chaque parcours. La trace orange est détectée automatiquement.</p>
+      <h2 id="titreTraces">Tes traces Strava</h2>
+      <p class="hint" id="hintTraces">Ajoute une capture d'écran de chaque parcours (Strava ou Garmin). La trace est détectée automatiquement, quelle que soit sa couleur.</p>
       <div class="traces" id="traces"></div>
       <input type="file" id="fTrace" accept="image/*" hidden>
     </div>
     <div class="sec">
-      <h2>Nom de la course</h2>
+      <h2 id="hNom">Nom de la course</h2>
       <input type="text" id="titre" placeholder="Copenhagen Ironman" autocomplete="off" enterkeyhint="done">
       <p class="lim" id="titreLim">Limite atteinte : le titre doit rester lisible en 2 lignes.</p>
       <p class="hint" id="titreHint">2 lignes maximum. Le titre rétrécit un peu s'il est long.</p>
     </div>
     <div class="sec">
-      <h2>Ton chrono</h2>
+      <h2 id="hChrono">Ton chrono</h2>
       <div class="time">
         <input type="number" id="hh" inputmode="numeric" min="0" max="99" placeholder="10"><span>h</span>
         <input type="number" id="mm" inputmode="numeric" min="0" max="59" placeholder="01"><span>min</span>
@@ -152,6 +177,11 @@ input[type=range]{width:100%;accent-color:var(--bleu)}
       </select>
       <input type="text" id="sousLibre" placeholder="Ton texte" style="margin-top:8px;display:none" autocomplete="off">
       <p class="lim" id="sousLim">Limite atteinte : texte trop long.</p>
+      <div id="distBox" style="display:none">
+        <label class="f" for="dist" id="distLab">Distance (km)</label>
+        <input type="text" id="dist" inputmode="decimal" placeholder="12,4" autocomplete="off">
+        <p class="hint">Sert à calculer ton allure. Facultatif.</p>
+      </div>
     </div>
   </section>
 
@@ -339,7 +369,8 @@ function masquesCouleur(data,n,o){
     const d=mx-mn; if(d===0||d*255<o.smin*mx) continue;
     let h; if(mx===r)h=60*((g-b)/d); else if(mx===g)h=60*((b-r)/d+2); else h=60*((r-g)/d+4);
     if(h<0)h+=360; h/=2;
-    if(h<=o.hmax||h>=170) O[i]=1; else if(h<=o.ymax) Y[i]=1;
+    if(o.large){ if(h<60||(h>=96&&h<125)||h>168) O[i]=1; }  // Garmin : rouge→vert du dégradé + bleu ; sans le vert-turquoise ni le violet/rose des textes de la carte
+    else if(h<=o.hmax||h>=170) O[i]=1; else if(h<=o.ymax) Y[i]=1;
   }
   return {O,Y};
 }
@@ -415,6 +446,21 @@ function extremites(s,w,h,L){
 }
 
 // Pipeline complet : renvoie le masque final de la trace (ou null)
+// Essaie la trace orange (Strava) puis une trace de couleur quelconque (Garmin : bleu, dégradé d'allure, rouge…)
+// et garde la plus convaincante.
+function longueurTrace(m,w,h){ if(!m) return 0; const sq=squelette(m,w,h); let n=0; for(const v of sq.s) if(v) n++; return n*Math.max(w,h)/Math.max(sq.W,sq.H); }
+function detecterTrace(it){
+  const w=it.w,h=it.h;
+  const itA={w,h,data:it.data}, itB={w,h,data:it.data};
+  const A=extraireTraceV2(itA,{hmax:15,ymax:32,jaune:true,smin:140,vmin:140,ferme:1,raccord:15,isole:15});
+  const B=extraireTraceV2(itB,{large:true,smin:130,vmin:110,ferme:1,raccord:15,isole:15});
+  const lA=longueurTrace(A,w,h), lB=longueurTrace(B,w,h);
+  if(window.DBG) console.log('orange',Math.round(lA),'garmin',Math.round(lB));
+  // la trace orange suffit si elle représente l'essentiel de ce que voit le mode large
+  const res=(lA>0&&(lA>=0.9*Math.max(w,h)||lA>=0.55*lB))?[A,itA]:[B,itB];
+  it.epaisseurDetectee=res[1].epaisseurDetectee; it.boites=res[1].boites;
+  return res[0];
+}
 function extraireTraceV2(it,o){
   const w=it.w,h=it.h,n=w*h;
   const {O,Y}=masquesCouleur(it.data,n,o);
@@ -449,6 +495,32 @@ function extraireTraceV2(it,o){
     it.boites=bx;
   }
 
+  // 2b. Mode Garmin : on retire les petits éléments isolés (lettres des noms de rue, icônes) avant les raccords
+  if(o.large){
+    const {lab,n:nc}=etiqueter(M,w,h), bb=new Map();
+    for(let i=0;i<n;i++){const l=lab[i]; if(!l) continue; const x=i%w,y=(i/w)|0; let r=bb.get(l); if(!r){r=[x,y,x,y];bb.set(l,r);}
+      if(x<r[0])r[0]=x; if(y<r[1])r[1]=y; if(x>r[2])r[2]=x; if(y>r[3])r[3]=y;}
+    const petit=new Uint8Array(nc+1), lim=5*ep;
+    for(const [l,r] of bb) if(Math.hypot(r[2]-r[0],r[3]-r[1])<lim) petit[l]=1;
+    for(let i=0;i<n;i++) if(petit[lab[i]]) M[i]=0;
+  }
+  // 2c. Mode Garmin : on efface les pastilles départ / arrivée. On les reconnaît à leur pictogramme blanc
+  //     (▶ ou ■) : un petit trou blanc entièrement entouré de couleur.
+  if(o.large){
+    const inv=new Uint8Array(n); for(let i=0;i<n;i++) inv[i]=M[i]?0:1;
+    const {lab,n:nc,aires}=etiqueter(inv,w,h), bord=new Uint8Array(nc+1), blanc=new Float64Array(nc+1), sx=new Float64Array(nc+1), sy=new Float64Array(nc+1);
+    for(let x=0;x<w;x++){bord[lab[x]]=1;bord[lab[(h-1)*w+x]]=1;} for(let y=0;y<h;y++){bord[lab[y*w]]=1;bord[lab[y*w+w-1]]=1;}
+    const D=it.data;
+    for(let i=0;i<n;i++){const l=lab[i]; if(!l||bord[l]) continue; const p=4*i; if(D[p]>205&&D[p+1]>205&&D[p+2]>205) blanc[l]++; sx[l]+=i%w; sy[l]+=(i/w)|0;}
+    for(let l=1;l<=nc;l++){
+      if(bord[l]||aires[l]<0.3*ep*ep||aires[l]>25*ep*ep||blanc[l]<0.6*aires[l]) continue;
+      const cx=sx[l]/aires[l], cy=sy[l]/aires[l], R=1.9*Math.sqrt(aires[l])+ep;
+      for(let y=Math.max(0,cy-R|0);y<Math.min(h,cy+2*R);y++) for(let x=Math.max(0,cx-R|0);x<Math.min(w,cx+R);x++){
+        const dy=y<cy?(cy-y)/R:(y-cy)/(1.9*R);      // la pointe de l'épingle part vers le bas
+        if(((x-cx)/R)**2+dy*dy<=1) M[y*w+x]=0; }
+    }
+  }
+
   // 3. Léger bouchage (croix 3x3)
   for(let k=0;k<o.ferme;k++) M=dilater(M,w,h,CROIX);
   for(let k=0;k<o.ferme;k++) M=eroder(M,w,h,CROIX);
@@ -463,9 +535,10 @@ function extraireTraceV2(it,o){
   }
 
   // 4. On retire les formes pleines (smiley, logo, avatar…) : trop épaisses pour être un trait
-  {
+  //    (pas en mode Garmin : un aller-retour sur la même route y forme un trait double, et il faut le garder)
+  if(!o.large){
     const d=distance(M,w,h), {lab,n:nc,aires}=etiqueter(M,w,h), epais=new Float64Array(nc+1);
-    for(let i=0;i<n;i++) if(lab[i]&&d[i]>0.8*ep) epais[lab[i]]++;
+    for(let i=0;i<n;i++) if(lab[i]&&d[i]>Math.max(0.8*ep,4)) epais[lab[i]]++;
     for(let i=0;i<n;i++){const l=lab[i]; if(l&&aires[l]>6*ep*ep&&epais[l]/aires[l]>0.12) M[i]=0;}
   }
 
@@ -605,10 +678,10 @@ const F={ // polices
   anton:s=>`${s}px Anton`, b500:s=>`500 ${s}px Barlow`, b600:s=>`600 ${s}px Barlow`
 };
 const ANTON_CAP=0.859, BARLOW_CAP=0.70;
-const DISTANCES={full:{swim:3.8,bike:180,run:42.195,nom:'Ironman'},half:{swim:1.9,bike:90,run:21.0975,nom:'Ironman 70.3'}};
+const DISTANCES={full:{swim:3.8,bike:180,run:42.195,nom:'Ironman'},half:{swim:1.9,bike:90,run:21.0975,nom:'Ironman 70.3'},olympic:{swim:1.5,bike:40,run:10,nom:'Olympique'},sprint:{swim:0.75,bike:20,run:5,nom:'Sprint'}};
 
 /* ---------- infos possibles sur une slide ---------- */
-const INFOS=[
+const INFOS_TRI=[
  {k:'photo',nom:'Photo seule',type:'photo',fields:[]},
  {k:'classement',nom:'Classement',type:'petite',fields:[
    {k:'general',l:'Classement général féminin',ph:'12',num:true},
@@ -629,7 +702,10 @@ const INFOS=[
    {k:'velo',l:'Dénivelé positif vélo (m)',ph:'1200',num:true},
    {k:'course',l:'Dénivelé positif course (m)',ph:'250',num:true}]},
  {k:'temps',nom:'Temps par discipline',type:'liste',fields:[
-   {k:'format',l:'Format',select:[['full','Ironman (3,8 / 180 / 42,2 km)'],['half','Ironman 70.3 (1,9 / 90 / 21,1 km)']]},
+   {k:'format',l:'Format de la course',select:[['full','Ironman (3,8 / 180 / 42,2 km)'],['half','Ironman 70.3 (1,9 / 90 / 21,1 km)'],['olympic','Olympique (1,5 / 40 / 10 km)'],['sprint','Sprint (0,75 / 20 / 5 km)'],['custom','Autre : je saisis les distances']],rerender:true},
+   {k:'dswim',l:'Distance natation (en mètres)',ph:'1500',num:true,si:f=>f.format==='custom'},
+   {k:'dbike',l:'Distance vélo (en km)',ph:'40',num:true,si:f=>f.format==='custom'},
+   {k:'drun',l:'Distance course (en km)',ph:'10',num:true,si:f=>f.format==='custom'},
    {k:'swim',l:'Natation',tps:['1','05','12']},{k:'t1',l:'Transition T1',tps:[null,'4','30']},
    {k:'bike',l:'Vélo',tps:['5','20','00']},{k:'t2',l:'Transition T2',tps:[null,'3','10']},{k:'run',l:'Course',tps:['3','28','31']}]},
  {k:'ville',nom:'Ville',type:'petite',hint:'Inutile si la ville est déjà dans le titre de la couverture.',fields:[
@@ -644,14 +720,100 @@ const INFOS=[
    {k:'texte',l:'Ce qui a vraiment marché (facultatif)',area:true,ph:''}]},
  {k:'question',nom:'Question aux abonnés',type:'texte',titre:'Your turn',fields:[{k:'titre',l:'Titre',ph:'Your turn'},{k:'texte',l:'Ta question',area:true,ph:"What's your next big challenge?"}]},
 ];
-const INFO=Object.fromEntries(INFOS.map(i=>[i.k,i]));
+
+/* ---------- module Marathon : mêmes slides, adaptées à la course à pied ---------- */
+const FORMATS_RUN=[['marathon','Marathon (42,2 km)'],['semi','Semi-marathon (21,1 km)'],['10k','10 km'],['custom','Autre distance']];
+const DIST_RUN={marathon:42.195,semi:21.0975,'10k':10};
+const POINTS_RUN={marathon:[10,21.1,30,40],semi:[5,10,15,20],'10k':[5],custom:[5,10,21.1,30,40]};
+const distRun=f=>f.format==='custom'?(parseFloat(String(f.dtot||'').replace(',','.'))||0):DIST_RUN[f.format||'marathon'];
+const nomPoint=km=>km===21.1?'Half':`${km} km`;
+const INFOS_MAR=INFOS_TRI.filter(i=>i.k!=='temps').map(i=>{
+  const c=JSON.parse(JSON.stringify(i,(k,v)=>typeof v==='function'?undefined:v)); c.fields=i.fields.map(f=>Object.assign({},f));
+  if(i.k==='meteo') c.fields=c.fields.filter(f=>!['eau','combi'].includes(f.k));
+  if(i.k==='denivele') c.fields=[{k:'course',l:'Dénivelé positif (m)',ph:'250',num:true}];
+  if(i.k==='nutrition') c.fields=c.fields.filter(f=>!['velo','combi'].includes(f.k)).map(f=>f.k==='hydra'?Object.assign(f,{ph:'1 L of water + electrolytes'}):f);
+  if(i.k==='ville') c.fields=[{k:'ville',l:'Ville',ph:'Paris'}];
+  if(i.k==='faits') c.fields=c.fields.map(f=>f.k==='texte'?Object.assign(f,{ph:'Paris is…'}):f);
+  if(i.k==='anecdote') c.fields=c.fields.map(f=>f.k==='texte'?Object.assign(f,{ph:'At km 35…'}):f);
+  return c;
+});
+INFOS_MAR.splice(4,0,
+ {k:'passages',nom:'Temps de passage',type:'liste',fields:[
+   {k:'format',l:'Distance de la course',select:FORMATS_RUN,rerender:true},
+   {k:'dtot',l:'Distance totale (en km)',ph:'15',num:true,si:f=>f.format==='custom',rerender:true},
+   ...[5,10,15,20,21.1,30,40].map(km=>({k:'p'+String(km).replace('.','_'),l:`Passage au ${km===21.1?'semi (21,1 km)':km+' km'}`,tps:['0','45','12'],
+     si:f=>(POINTS_RUN[f.format||'marathon']||[]).includes(km)&&km<distRun(f)})),
+ ],hint:'Le temps d\'arrivée est repris de ton chrono de la couverture.'},
+ {k:'allure',nom:'Allure moyenne',type:'petite',fields:[
+   {k:'format',l:'Distance de la course',select:FORMATS_RUN,rerender:true},
+   {k:'dtot',l:'Distance totale (en km)',ph:'15',num:true,si:f=>f.format==='custom'}],hint:'Calculée automatiquement à partir de ton chrono.'});
+
+/* ---------- modules Entraînement (course, vélo, natation) : posts plus légers ---------- */
+const SPORTS={
+  course:{trace:'run',  nomTrace:'Run',  unite:'km', titrePh:'Sunday Long Run', sous:['Easy run','Long run','Morning run','Training day'], distPh:'12,4'},
+  velo:  {trace:'bike', nomTrace:'Ride', unite:'km', titrePh:'Morning Ride',    sous:['Easy ride','Long ride','Coffee ride','Training day'], distPh:'85'},
+  natation:{trace:'swim',nomTrace:'Swim',unite:'m',  titrePh:'Open Water Swim', sous:['Open water','Pool session','Easy swim','Training day'], distPh:'2500'},
+};
+const ENTR=k=>k in SPORTS;
+function distSeance(){ const n=parseFloat(String(S.dist||'').replace(',','.')); return n>0?n:0; } // km (course, vélo) ou m (natation)
+const kmTxt=v=>String(+v.toFixed(2)).replace('.',',');
+const kmEn=v=>String(+v.toFixed(2));
+function allureSeance(sport){
+  const D=distSeance(), tot=chronoTotal(); if(!D||!tot) return '';
+  if(sport==='velo') return (D/(tot/3600)).toFixed(1)+' km/h';
+  if(sport==='natation') return fmtT(tot/(D/100))+' /100m';
+  return fmtT(tot/D)+' /km';
+}
+function infosEntr(sport){
+  const T=INFOS_TRI, get=k=>JSON.parse(JSON.stringify(T.find(i=>i.k===k),(kk,v)=>typeof v==='function'?undefined:v));
+  const meteo=get('meteo'); if(sport!=='natation') meteo.fields=meteo.fields.filter(f=>!['eau','combi'].includes(f.k));
+  else meteo.fields=meteo.fields.filter(f=>!['vent','dir','humid'].includes(f.k));
+  const res=get('ressenti'); res.titre='How it felt'; res.fields[0].ph='How it felt'; res.fields[1].ph={course:'Legs felt light today…',velo:'Perfect morning on the bike…',natation:'The water was so calm…'}[sport];
+  const ane=get('anecdote'); ane.fields[1].ph={course:'Halfway through, a dog decided to run with me…',velo:'We stopped for a coffee at…',natation:'A fish swam right under me…'}[sport];
+  const nut=get('nutrition'); nut.titre='Fuel & gear'; nut.fields=[{k:'titre',l:'Titre',ph:'Fuel & gear'},
+    {k:'gels',l:'Nutrition',ph:sport==='velo'?'2 bars, 1 banana':'1 gel'},{k:'hydra',l:'Hydratation',ph:'500 ml of water'},
+    ...(sport==='course'?[{k:'chaussures',l:'Chaussures',ph:''}]:[]),
+    ...(sport==='velo'?[{k:'velo',l:'Vélo',ph:'Cube Aerium'}]:[]),
+    ...(sport==='natation'?[{k:'combi',l:'Combinaison / matériel',ph:'Wetsuit, pull buoy'}]:[]),
+    {k:'texte',l:'Un mot sur ton matériel (facultatif)',area:true,ph:''}];
+  const q=get('question'); q.fields[1].ph={course:'Morning or evening runs?',velo:'Where is your favourite ride?',natation:'Pool or open water?'}[sport];
+  return [
+    get('photo'),
+    {k:'stats',nom:'Stats de la séance',type:'liste',hint:'La distance et la durée viennent de la première slide.',fields:[
+      ...(sport!=='natation'?[{k:'dplus',l:'Dénivelé positif (m)',ph:sport==='velo'?'900':'120',num:true}]:[]),
+      {k:'fc',l:'Fréquence cardiaque moyenne (bpm)',ph:'142',num:true},
+      ...(sport==='velo'?[{k:'watts',l:'Puissance moyenne (W)',ph:'180',num:true}]:[]),
+      {k:'cal',l:'Calories (facultatif)',ph:'650',num:true}]},
+    {k:'allure',nom:sport==='velo'?'Vitesse moyenne':'Allure moyenne',type:'petite',fields:[],hint:'Calculée automatiquement à partir de ta durée et de ta distance.'},
+    meteo,
+    {k:'spot',nom:'Lieu',type:'petite',fields:[{k:'spot',l:'Lieu',ph:sport==='natation'?'Lac d\'Annecy':'Croisette, Cannes'}]},
+    ...(sport!=='natation'?[{k:'ecoute',nom:'Musique / podcast',type:'petite',fields:[
+      {k:'titre',l:'Titre écouté',ph:'Midnight City'},{k:'auteur',l:'Artiste ou podcast',ph:'M83'}]}]:[]),
+    res, ane, nut, q,
+  ];
+}
+const INFOS_ENT={course:infosEntr('course'),velo:infosEntr('velo'),natation:infosEntr('natation')};
+let INFOS=INFOS_TRI;
+let INFO=Object.fromEntries(INFOS.map(i=>[i.k,i]));
+
+/* ---------- réglages de chaque module ---------- */
+const MODCFG={
+  ironman:{cle:'state', traces:[['swim','Natation','Swim'],['bike','Vélo','Bike'],['run','Course','Run']], titrePh:'Copenhagen Ironman',
+    sous:['Race recap','Personal Best','My Ironman Journey'], hintTraces:'Ajoute une capture d\'écran de chaque parcours (Strava ou Garmin). La trace est détectée automatiquement, quelle que soit sa couleur.'},
+  marathon:{cle:'state:marathon', traces:[['run','Ton parcours','Run']], titrePh:'Paris Marathon',
+    sous:['Race recap','Personal Best','My Marathon Journey'], hintTraces:'Ajoute la capture d\'écran de ton parcours (Strava ou Garmin). La trace est détectée automatiquement, quelle que soit sa couleur.'},
+};
+for(const [k,sp] of Object.entries(SPORTS)) MODCFG[k]={cle:'state:'+k, traces:[[sp.trace,'Ton parcours',sp.nomTrace]], titrePh:sp.titrePh, sous:sp.sous, entr:true,
+  hintTraces:k==='natation'?'Facultatif : capture Strava ou Garmin. En piscine il n\'y a pas de trace, la couverture s\'en passe très bien.':'Facultatif : ajoute la capture d\'écran de ton parcours (Strava ou Garmin), la trace est détectée automatiquement.'};
+function setModule(k){ INFOS=k==='marathon'?INFOS_MAR:ENTR(k)?INFOS_ENT[k]:INFOS_TRI; INFO=Object.fromEntries(INFOS.map(i=>[i.k,i])); }
 
 /* =====================================================================
    ÉTAT + BROUILLON (IndexedDB)
    ===================================================================== */
-const vide=()=>({step:0,traces:{swim:null,bike:null,run:null},titre:'',hh:'',mm:'',ss:'',sous:'Race recap',sousLibre:'',
+const vide=(module='ironman')=>({module,step:0,traces:Object.fromEntries(MODCFG[module].traces.map(t=>[t[0],null])),titre:'',hh:'',mm:'',ss:'',dist:'',sous:MODCFG[module].sous[0],sousLibre:'',
   fond:null,slides:[],finale:true,cur:0});
 let S=vide();
+const STATES={};
 const BMP={}; // id -> ImageBitmap
 let db=null;
 function idb(){return new Promise((ok)=>{try{const r=indexedDB.open('emilie-posts',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);}catch(e){ok(null)}});}
@@ -659,7 +821,8 @@ function put(k,v){return new Promise(ok=>{if(!db)return ok();try{const t=db.tran
 function get(k){return new Promise(ok=>{if(!db)return ok(undefined);try{const r=db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(undefined);}catch(e){ok(undefined)}});}
 function clearAll(){return new Promise(ok=>{if(!db)return ok();try{const t=db.transaction('kv','readwrite');t.objectStore('kv').clear();t.oncomplete=ok;t.onerror=ok;}catch(e){ok()}});}
 let saveT=null;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>put('state',JSON.stringify(S)),400);}
+function save(){clearTimeout(saveT); const st=S; saveT=setTimeout(()=>put(MODCFG[st.module||'ironman'].cle,JSON.stringify(st)),400);}
+function del(k){return new Promise(ok=>{if(!db)return ok();try{const t=db.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=ok;t.onerror=ok;}catch(e){ok()}});}
 const uid=()=>Math.random().toString(36).slice(2,10);
 
 // Décodage robuste : marche sur iPhone (Safari, HEIC, grandes photos) comme sur Android
@@ -805,20 +968,31 @@ function couverture(g,st,{sansPhoto}={}){
     g.fillStyle='#0f2230'; g.fillRect(0,0,W,H);
   }
   // traces
-  const dispo=['swim','bike','run'].filter(k=>st.traces[k]);
-  const centresModele={swim:174.5,bike:381.5,run:620};
-  let centres;
-  if(dispo.length===3) centres=dispo.map(k=>centresModele[k]);
-  else { const mid=397, pas=223; centres=dispo.map((k,i)=>mid+(i-(dispo.length-1)/2)*pas); }
-  const noms={swim:'Swim',bike:'Bike',run:'Run'};
-  dispo.forEach((k,i)=>{
-    const cx=centres[i];
-    g.font=F.b600(24); g.fillStyle=C.titre; g.textAlign='center'; g.fillText(noms[k],cx,149.3);
-    dessinerTrace(g,st.traces[k],cx-95,162,190,228,4);
-  });
+  const cfg=MODCFG[st.module||'ironman'];
+  const dispo=cfg.traces.map(t=>t[0]).filter(k=>st.traces[k]);
+  const noms=Object.fromEntries(cfg.traces.map(t=>[t[0],t[2]]));
+  if(cfg.traces.length===1){
+    // une seule trace : plus grande, centrée sur la slide
+    const k=cfg.traces[0][0];
+    if(dispo.length){ g.font=F.b600(24); g.fillStyle=C.titre; g.textAlign='center';
+      const sp=SPORTS[st.module], D=sp&&parseFloat(String(st.dist||'').replace(',','.'));
+      const lab=D>0?(sp.unite==='m'?`${noms[k]} · ${nfmt(Math.round(D))} m`:`${noms[k]} · ${kmEn(D)} km`):noms[k];
+      g.fillText(lab,W/2,149.3);
+      dessinerTrace(g,st.traces[k],W/2-170,162,340,228,4); }
+  } else {
+    const centresModele={swim:174.5,bike:381.5,run:620};
+    let centres;
+    if(dispo.length===3) centres=dispo.map(k=>centresModele[k]);
+    else { const mid=397, pas=223; centres=dispo.map((k,i)=>mid+(i-(dispo.length-1)/2)*pas); }
+    dispo.forEach((k,i)=>{
+      const cx=centres[i];
+      g.font=F.b600(24); g.fillStyle=C.titre; g.textAlign='center'; g.fillText(noms[k],cx,149.3);
+      dessinerTrace(g,st.traces[k],cx-95,162,190,228,4);
+    });
+  }
   g.textAlign='left';
   // titre
-  const t=layoutTitre(g,st.titre||'Copenhagen Ironman');
+  const t=layoutTitre(g,st.titre||MODCFG[st.module||'ironman'].titrePh);
   if(t){ g.font=F.anton(t.s); g.fillStyle=C.titre; if(!st.titre) g.globalAlpha=0.35;
     const b1=TITRE.capTop+ANTON_CAP*t.s;
     t.lines.forEach((l,i)=>g.fillText(l,TITRE.x,b1+i*t.s*TITRE.lh)); g.globalAlpha=1; }
@@ -827,7 +1001,9 @@ function couverture(g,st,{sansPhoto}={}){
   g.font=F.b600(SOUS.size); g.fillStyle=C.or; g.fillText(sous,SOUS.x,SOUS.y);
   // chrono : chiffres 125,5 px blancs, unités 73 px grises, collés comme dans le modèle
   const hh=st.hh===''?'10':String(parseInt(st.hh)||0), mm=st.mm===''?'01':String(parseInt(st.mm)||0).padStart(2,'0'), ss=st.ss===''?'23':String(parseInt(st.ss)||0).padStart(2,'0');
-  const parts=[[hh,1],['h',0,'#A6A6A6'],[mm,1],['min',0,'#B3B3B3'],[ss,1],['s',0,'#B3B3B3']];
+  let parts=[[hh,1],['h',0,'#A6A6A6'],[mm,1],['min',0,'#B3B3B3'],[ss,1],['s',0,'#B3B3B3']];
+  // séance de moins d'une heure : on n'affiche pas « 0h »
+  if(ENTR(st.module)&&!(parseInt(st.hh)>0)&&(st.mm!==''||st.ss!=='')) parts=[[String(parseInt(st.mm)||0),1],['min',0,'#B3B3B3'],[ss,1],['s',0,'#B3B3B3']];
   let x=83.6; const y=971.5;
   if(st.hh===''&&st.mm===''&&st.ss==='') g.globalAlpha=0.35;
   for(const [txt,big,col] of parts){ g.font=F.b500(big?125.5:73); g.fillStyle=big?'#fff':col; g.fillText(txt,x,y); x+=g.measureText(txt).width; }
@@ -873,6 +1049,12 @@ function contenuPetite(sl){
   if(k==='denivele'){ const v=parseInt(f.velo)||0, c=parseInt(f.course)||0;
     return {label:'Elevation gain', value:(v||c)?`${nfmt(v+c)} m`:'', sub:(v&&c)?`Bike ${nfmt(v)} m · Run ${nfmt(c)} m`:''}; }
   if(k==='ville') return {label:'City', value:(f.ville||'').toUpperCase(), sub:''};
+  if(k==='spot') return {label:'Spot', value:(f.spot||'').toUpperCase(), sub:''};
+  if(k==='ecoute') return {label:'On repeat', value:f.titre||'', sub:f.auteur||''};
+  if(k==='allure'&&ENTR(S.module)){ const sp=SPORTS[S.module], D=distSeance();
+    return {label:S.module==='velo'?'Average speed':'Average pace', value:allureSeance(S.module), sub:D?(sp.unite==='m'?`${nfmt(Math.round(D))} m`:`${kmEn(D)} km`)+(chronoTotal()?' in '+fmtT(chronoTotal()):''):''}; }
+  if(k==='allure'){ const D=distRun(f), tot=chronoTotal(); const nom={marathon:'Marathon',semi:'Half marathon','10k':'10K'}[f.format||'marathon'];
+    return {label:'Average pace', value:(D&&tot)?fmtT(tot/D)+' /km':'', sub:D?`${nom?nom+' · ':''}${String(+D.toFixed(2)).replace(/\.?0+$/,'')} km`:''}; }
   return {label:'',value:'',sub:''};
 }
 const PETITE={label:64, value:126, valueMin:70, sub:40, maxW:940, top:150, bottomGap:130};
@@ -889,15 +1071,39 @@ function blocPetite(g,c){
   const hLabel=c.label?BARLOW_CAP*PETITE.label:0, gap1=c.label?22:0, hVal=ANTON_CAP*vs, gap2=c.sub?30:0, hSub=c.sub?BARLOW_CAP*PETITE.sub+(subL.length-1)*52:0;
   return {vs,h:hLabel+gap1+hVal+gap2+hSub,hLabel,gap1,hVal,gap2,hSub,subL};
 }
+function chronoTotal(){ if(S.hh===''&&S.mm===''&&S.ss==='') return null; return (parseInt(S.hh)||0)*3600+(parseInt(S.mm)||0)*60+(parseInt(S.ss)||0); }
+function contenuPassages(sl){
+  const f=sl.f||{}, D=distRun(f), pts=(POINTS_RUN[f.format||'marathon']||[]).filter(km=>km<D);
+  const rows=[]; let prevK=0, prevT=0;
+  for(const km of pts){ const t=parseT(f['p'+String(km).replace('.','_')]); if(!t) continue;
+    const kmr=km===21.1?21.0975:km; rows.push([nomPoint(km),fmtT(t),fmtT((t-prevT)/(kmr-prevK))+' /km']); prevK=kmr; prevT=t; }
+  const tot=chronoTotal();
+  if(tot&&D) rows.push(['Finish',fmtT(tot),fmtT((tot-prevT)/(D-prevK))+' /km']);
+  return {label:'Race splits', rows:rows.slice(-5)};
+}
+function contenuStats(sl){
+  const f=sl.f||{}, sp=SPORTS[S.module], D=distSeance(), tot=chronoTotal(), rows=[];
+  if(D) rows.push(['Distance',sp.unite==='m'?`${nfmt(Math.round(D))} m`:`${kmEn(D)} km`,'']);
+  if(tot) rows.push(['Time',fmtT(tot),'']);
+  const a=allureSeance(S.module); if(a) rows.push([S.module==='velo'?'Speed':'Pace',a,'']);
+  if(S.module!=='natation'&&parseInt(f.dplus)) rows.push(['Elevation',`${nfmt(parseInt(f.dplus))} m`,'']);
+  if(parseInt(f.fc)) rows.push(['Heart rate',`${parseInt(f.fc)} bpm`,'avg']);
+  if(parseInt(f.watts)) rows.push(['Power',`${parseInt(f.watts)} W`,'avg']);
+  if(parseInt(f.cal)) rows.push(['Calories',nfmt(parseInt(f.cal)),'kcal']);
+  return {label:'Session', rows:rows.slice(0,5)};
+}
 function contenuListe(sl){
-  const f=sl.f||{}, d=DISTANCES[f.format||'full'];
+  if(sl.info==='stats') return contenuStats(sl);
+  if(sl.info==='passages') return contenuPassages(sl);
+  const f=sl.f||{}, km=v=>{const n=parseFloat(String(v??'').replace(',','.'));return n>0?n:0;};
+  const d=f.format==='custom'?{swim:km(f.dswim)/1000,bike:km(f.dbike),run:km(f.drun)}:(DISTANCES[f.format||'full']||DISTANCES.full);
   const rows=[];
   const sw=parseT(f.swim), t1=parseT(f.t1), bk=parseT(f.bike), t2=parseT(f.t2), rn=parseT(f.run);
-  if(sw) rows.push(['Swim',fmtT(sw),fmtT(sw/(d.swim*10))+' /100m']);
+  if(sw) rows.push(['Swim',fmtT(sw),d.swim?fmtT(sw/(d.swim*10))+' /100m':'']);
   if(t1) rows.push(['T1',fmtT(t1),'']);
-  if(bk) rows.push(['Bike',fmtT(bk),(d.bike/(bk/3600)).toFixed(1)+' km/h']);
+  if(bk) rows.push(['Bike',fmtT(bk),d.bike?(d.bike/(bk/3600)).toFixed(1)+' km/h':'']);
   if(t2) rows.push(['T2',fmtT(t2),'']);
-  if(rn) rows.push(['Run',fmtT(rn),fmtT(rn/d.run)+' /km']);
+  if(rn) rows.push(['Run',fmtT(rn),d.run?fmtT(rn/d.run)+' /km':'']);
   return {label:'Race splits', rows};
 }
 const LISTE={label:64, rowH:104, val:80, lab:44, sub:30, colX:440};
@@ -1065,12 +1271,53 @@ function rendrePreviews(){
   if(S.step===3) rendreCarrousel(false);
 }
 
+
+/* =====================================================================
+   PAGE D'ACCUEIL : MODULES
+   ===================================================================== */
+const MODULES=[
+  {k:'ironman', nom:'Ironman / Triathlon', d:'Le récap de course après un triathlon : traces, chrono, photos.', actif:true},
+  {k:'marathon', nom:'Marathon', d:'Le récap de course après un marathon, un semi ou un 10 km.', actif:true},
+  {k:'course', nom:'Course', d:'Une sortie running tranquille : trace, durée, allure.', actif:true, entr:true},
+  {k:'velo', nom:'Vélo', d:'Une sortie vélo : trace, durée, vitesse, pause café.', actif:true, entr:true},
+  {k:'natation', nom:'Natation', d:'Une séance en piscine ou en eau libre.', actif:true, entr:true},
+  {k:'mois', nom:'Récap du mois', d:'Kilomètres, heures, compétitions et voyages du mois.', actif:false},
+  {k:'recos', nom:'Recommandations', d:'Gear & Fuel : matériel, nutrition et conseils.', actif:false},
+];
+function accueil(){
+  document.body.classList.add('accueil'); $('title').textContent='Posts Émilie';
+  const root=$('mods'); root.innerHTML='';
+  const groupes=[['Compétitions',m=>['ironman','marathon'].includes(m.k)],['Entraînements',m=>m.entr],['Autres posts',m=>!m.actif]];
+  for(const [titre,filtre] of groupes){
+  const h=document.createElement('h2'); h.textContent=titre; root.appendChild(h);
+  const box=document.createElement('div'); box.className='mods'; root.appendChild(box);
+  const liste=MODULES.filter(filtre);
+  if(liste.length%2) box.classList.add('impair');
+  for(const m of liste){
+    const b=document.createElement('button'); b.className='mod'+(m.actif?'':' off');
+    const st=STATES[m.k], brouillon=st&&(st.titre||st.fond||st.slides.length||Object.values(st.traces).some(Boolean));
+    const tag=m.actif?(brouillon?'<span class="tag">Brouillon en cours</span>':''):'<span class="tag">Bientôt</span>';
+    b.innerHTML=`<span class="bar2"></span>${tag}<span class="t">${m.nom}</span><span class="d">${m.d}</span>`;
+    if(m.actif) b.onclick=()=>ouvrirModule(m.k); else b.onclick=()=>toast('Ce module arrive bientôt.');
+    box.appendChild(b);
+  }}
+  window.scrollTo(0,0);
+}
+async function ouvrirModule(k){
+  if((S.module||'ironman')!==k){
+    clearTimeout(saveT); await put(MODCFG[S.module||'ironman'].cle,JSON.stringify(S)); STATES[S.module||'ironman']=S;
+    S=STATES[k]||vide(k); STATES[k]=S; setModule(k);
+    if(S.fond) await chargerBmp(S.fond.id); await Promise.all(S.slides.map(x=>chargerBmp(x.photo)));
+    remplir();
+  }
+  document.body.classList.remove('accueil'); go(S.step||0);
+}
 function go(n){
   S.step=Math.max(0,Math.min(3,n)); save();
   screens.forEach((s,i)=>s.classList.toggle('on',i===S.step));
   document.querySelectorAll('.steps i').forEach((d,i)=>d.classList.toggle('on',i<=S.step));
   $('title').textContent=screens[S.step].dataset.title;
-  $('back').disabled=S.step===0;
+  $('back').disabled=false;
   if(S.step===2) listeSlides();
   if(S.step===3) construireCarrousel();
   footer(); pv(); window.scrollTo(0,0);
@@ -1088,8 +1335,8 @@ function footer(){
   f.appendChild(b);
 }
 function valide0(){
-  if(!S.titre.trim()) return {ok:false,msg:'Indique le nom de la course'};
-  if(S.hh===''&&S.mm===''&&S.ss==='') return {ok:false,msg:'Indique ton chrono'};
+  if(!S.titre.trim()) return {ok:false,msg:ENTR(S.module)?'Indique le nom de la séance':'Indique le nom de la course'};
+  if(S.hh===''&&S.mm===''&&S.ss==='') return {ok:false,msg:ENTR(S.module)?'Indique la durée':'Indique ton chrono'};
   return {ok:true};
 }
 
@@ -1097,7 +1344,7 @@ function valide0(){
 let traceCible=null;
 function cartesTraces(){
   const box=$('traces'); box.innerHTML='';
-  for(const [k,nom] of [['swim','Natation'],['bike','Vélo'],['run','Course']]){
+  for(const [k,nom] of MODCFG[S.module||'ironman'].traces.map(t=>[t[0],t[1]])){
     const d=document.createElement('div'); d.className='tcard'+(S.traces[k]?' ok':'');
     if(S.traces[k]){
       const c=document.createElement('canvas'); c.width=c.height=200; const g=c.getContext('2d');
@@ -1118,15 +1365,14 @@ $('fTrace').onchange=async e=>{
   try{
     const c=await decoder(file,2000), w=c.width, h=c.height, g=c.getContext('2d');
     const it={w,h,data:g.getImageData(0,0,w,h).data};
-    const o={hmax:15,ymax:32,jaune:true,smin:140,vmin:140,ferme:1,raccord:15,isole:15};
-    const m=extraireTraceV2(it,o);
+    const m=detecterTrace(it);
     if(!m) throw new Error('vide');
     epaisseurElagage=it.epaisseurDetectee||6;
     const sq=squelette(m,w,h);
     const pts=[]; for(let y=0;y<sq.H;y++)for(let x=0;x<sq.W;x++) if(sq.s[y*sq.W+x]) pts.push(x,y);
     if(pts.length<20) throw new Error('vide');
     S.traces[traceCible]={pts,W:sq.W,H:sq.H}; save(); cartesTraces(); pv();
-  }catch(err){ toast(err&&err.message==='vide'?'Aucune trace orange trouvée sur cette capture.':'Image illisible ('+(err&&err.message||'erreur')+').'); }
+  }catch(err){ toast(err&&err.message==='vide'?'Aucune trace trouvée sur cette capture.':'Image illisible ('+(err&&err.message||'erreur')+').'); }
   busy(false);
 };
 let dernierTitre='';
@@ -1140,6 +1386,7 @@ for(const id of ['hh','mm','ss']) $(id).addEventListener('input',e=>{
   let v=e.target.value.replace(/\D/g,'').slice(0,2); const max=id==='hh'?99:59; if(v!==''&&+v>max) v=String(max);
   e.target.value=v; S[id]=v; save(); footer(); pv();
 });
+$('dist').addEventListener('input',e=>{S.dist=e.target.value.replace(/[^0-9.,]/g,''); if(S.dist!==e.target.value) e.target.value=S.dist; save(); pv();});
 $('sous').onchange=e=>{S.sous=e.target.value; $('sousLibre').style.display=S.sous==='__libre'?'block':'none'; save(); pv();};
 let dernierSous='';
 $('sousLibre').addEventListener('input',e=>{
@@ -1201,7 +1448,7 @@ function listeSlides(){
     fs.appendChild(sel);
     const inf=INFO[sl.info];
     if(inf.hint){ const p=document.createElement('p'); p.className='hint'; p.textContent=inf.hint; fs.appendChild(p); }
-    for(const fd of inf.fields) fs.appendChild(champ(sl,fd));
+    for(const fd of inf.fields) if(!fd.si||fd.si(sl.f||{})) fs.appendChild(champ(sl,fd));
     li.appendChild(fs); ul.appendChild(li);
   });
   if(window.Sortable){ if(sortable) sortable.destroy();
@@ -1219,7 +1466,7 @@ function champ(sl,fd){
   let el;
   if(fd.select){ el=document.createElement('select'); for(const op of fd.select){ const [val,txt]=Array.isArray(op)?op:[op,op||'—']; const o=document.createElement('option'); o.value=val; o.textContent=txt; el.appendChild(o);} el.value=v??(Array.isArray(fd.select[0])?fd.select[0][0]:''); if(v===undefined) sl.f[fd.k]=el.value; }
   else if(fd.area){ el=document.createElement('textarea'); el.value=v??''; }
-  else { el=document.createElement('input'); el.type='text'; el.value=v??''; if(fd.num) el.inputMode='numeric'; }
+  else { el=document.createElement('input'); el.type='text'; el.value=v??''; if(fd.num) el.inputMode=fd.k.startsWith('d')&&fd.si?'decimal':'numeric'; }
   el.placeholder=fd.ph||'';
   const lim=document.createElement('p'); lim.className='lim';
   lim.textContent=INFO[sl.info].type==='texte'?'Limite atteinte : le texte ne rentre plus sur la slide.':'Limite atteinte : trop long pour la slide.';
@@ -1229,7 +1476,7 @@ function champ(sl,fd){
     if(!tientSurLaSlide(sl)){ sl.f[fd.k]=ancien; el.value=prev; lim.classList.add('on'); navigator.vibrate&&navigator.vibrate(30); toast(lim.textContent); return; }
     lim.classList.remove('on'); prev=el.value; save();
   });
-  el.addEventListener('change',()=>{sl.f[fd.k]=el.value; save();});
+  el.addEventListener('change',()=>{sl.f[fd.k]=el.value; save(); if(fd.rerender) listeSlides();});
   wrapD.appendChild(el); wrapD.appendChild(lim); return wrapD;
 }
 // Saisie d'un temps en cases numériques (h / min / s), avec passage automatique à la case suivante
@@ -1381,13 +1628,22 @@ function confirmer(t,p,ok,fn){
   $('mOk').onclick=()=>{$('modal').classList.remove('on'); fn();}; $('mNo').onclick=()=>$('modal').classList.remove('on');
 }
 $('trash').onclick=()=>confirmer('Supprimer le brouillon ?','Les photos, les traces et les textes de ce post seront effacés. Cette action est définitive.','Supprimer',async()=>{
-  await clearAll(); for(const k in BMP) delete BMP[k]; S=vide(); remplir(); go(0); toast('Brouillon supprimé.');
+  const m=S.module||'ironman', ids=[S.fond&&S.fond.id,...S.slides.map(x=>x.photo)].filter(Boolean);
+  await del(MODCFG[m].cle); for(const id of ids){ await del('photo:'+id); delete BMP[id]; }
+  S=vide(m); STATES[m]=S; remplir(); go(0); accueil(); toast('Brouillon supprimé.');
 });
-$('back').onclick=()=>go(S.step-1);
+$('back').onclick=()=>{ if(S.step===0){ save(); accueil(); } else go(S.step-1); };
 
 function remplir(){
+  const cfg=MODCFG[S.module||'ironman'];
+  $('titre').placeholder=cfg.titrePh; $('hintTraces').textContent=cfg.hintTraces; $('titreTraces').textContent=cfg.traces.length>1?'Tes traces Strava':'Ta trace Strava';
+  $('sous').innerHTML=cfg.sous.map(o=>`<option>${o}</option>`).join('')+'<option value="__libre">Autre (je l\'écris)</option>';
+  const en=!!cfg.entr, sp=SPORTS[S.module];
+  $('hNom').textContent=en?'Nom de la séance':'Nom de la course'; $('hChrono').textContent=en?'Durée de la séance':'Ton chrono';
+  $('distBox').style.display=en?'block':'none';
+  if(en){ $('distLab').textContent=`Distance (${sp.unite==='m'?'en mètres':'en km'})`; $('dist').placeholder=sp.distPh; $('dist').value=S.dist||''; }
   $('titre').value=S.titre; dernierTitre=S.titre; $('hh').value=S.hh; $('mm').value=S.mm; $('ss').value=S.ss;
-  const opts=[...$('sous').options].map(o=>o.value); $('sous').value=opts.includes(S.sous)?S.sous:'Race recap';
+  const opts=[...$('sous').options].map(o=>o.value); $('sous').value=opts.includes(S.sous)?S.sous:cfg.sous[0];
   $('sousLibre').value=S.sousLibre; dernierSous=S.sousLibre; $('sousLibre').style.display=S.sous==='__libre'?'block':'none';
   cartesTraces(); ecranFond();
 }
@@ -1398,11 +1654,15 @@ function remplir(){
   // polices intégrées au fichier : identiques sur iPhone, Android et ordinateur, même sans connexion
   try{ await Promise.all([document.fonts.load(F.anton(100)),document.fonts.load(F.b500(60)),document.fonts.load(F.b600(60))]); }catch(e){}
   db=await idb();
-  const raw=await get('state');
-  if(raw){ try{ S=Object.assign(vide(),JSON.parse(raw)); }catch(e){} }
+  for(const m of Object.keys(MODCFG)){
+    const raw=await get(MODCFG[m].cle); let st=vide(m);
+    if(raw){ try{ st=Object.assign(vide(m),JSON.parse(raw),{module:m}); }catch(e){} }
+    STATES[m]=st;
+  }
+  S=STATES.ironman; setModule('ironman');
   if(S.fond) await chargerBmp(S.fond.id);
   await Promise.all(S.slides.map(s=>chargerBmp(s.photo)));
-  remplir(); go(S.step||0);
+  remplir(); go(S.step||0); accueil();
   document.fonts.ready.then(pv);
 })();
 </script>
