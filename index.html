@@ -147,7 +147,6 @@ body.accueil .bar{justify-content:center}
 #editeur .outils button.on{background:var(--or);border-color:var(--or);color:var(--nuit);font-weight:600}
 #editeur .outils button:disabled{opacity:.35}
 .tcard .edit{position:absolute;left:6px;bottom:6px;right:6px;border:0;border-radius:14px;background:rgba(210,179,86,.95);color:var(--nuit);font-size:12px;font-weight:600;padding:5px 0;cursor:pointer;z-index:2}
-.tcard .dess{font-size:12px;color:var(--bleu);background:none;border:0;padding:4px;cursor:pointer;text-decoration:underline}
 /* ---------- animations ---------- */
 @keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes entreD{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
@@ -2004,9 +2003,6 @@ function cartesTraces(){
       d.appendChild(ed);
     } else {
       d.innerHTML=`<b>${nom}</b><span>Ajouter la capture</span>`;
-      const ds=document.createElement('button'); ds.className='dess'; ds.textContent='ou la dessiner';
-      ds.onclick=e=>{e.stopPropagation(); ouvrirEditeur(k);};
-      d.appendChild(ds);
     }
     d.onclick=()=>{traceCible=k; $('fTrace').click();};
     box.appendChild(d);
@@ -2027,7 +2023,7 @@ $('fTrace').onchange=async e=>{
       for(let y=0;y<sq.H;y++)for(let x=0;x<sq.W;x++) if(sq.s[y*sq.W+x]) pts.push(x,y); }
     if(pts.length<20){
       busy(false);
-      if(cap){ S.traces[traceCible]=null; toast('Aucune trace trouvée : dessine-la sur la capture.'); ouvrirEditeur(traceCible,{pts:[],W:w,H:h,ox:0,oy:0,cw:w,ch:h,cap}); return; }
+      if(cap){ try{ await del('photo:'+cap); }catch(e){} delete BMP[cap]; }
       throw new Error('vide');
     }
     S.traces[traceCible]={pts,W:sq.W,H:sq.H,ox:sq.ox,oy:sq.oy,cw:w,ch:h,cap}; save(); traceNeuve=traceCible; cartesTraces(); traceNeuve=null; pv();
