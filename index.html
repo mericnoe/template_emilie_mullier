@@ -91,7 +91,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#A8A8A8;backgr
 .ctl .acts{display:flex;gap:8px;margin-top:14px}
 .ctl .acts button{flex:1}
 input[type=range]{width:100%;accent-color:var(--bleu)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:65;padding:24px}
 .modal.on{display:flex}
 .modal .box{background:#fff;border-radius:14px;max-width:320px;width:100%;overflow:hidden;text-align:center}
 .modal .box h3{margin:22px 20px 6px;font-size:17px}
@@ -107,6 +107,7 @@ body.accueil .bar{justify-content:center}
 #home .moi b{display:block;font-size:16px}
 #home .moi span{color:var(--txt2);font-size:14px}
 #home h2{font-size:15px;margin:0 0 10px}
+#chiffresBox .grid2,#objBox .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 #home .mods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
 #home .mods.impair .mod:last-child{grid-column:1/-1;min-height:120px}
 #home .mod{position:relative;border:0;border-radius:12px;background:var(--nuit);color:#fff;text-align:left;padding:42px 14px 14px;min-height:156px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;overflow:hidden}
@@ -118,7 +119,7 @@ body.accueil .bar{justify-content:center}
 #home .mod.off .tag{background:#DBDBDB;color:#737373}
 #home .mod .bar2{position:absolute;top:0;left:0;right:0;height:4px;background:var(--or)}
 #home .mod.off .bar2{display:none}
-#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);background:#262626;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:90%;text-align:center}
+#toast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);background:#262626;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:75;max-width:90%;text-align:center}
 #toast.on{opacity:1}
 .busy{position:fixed;inset:0;background:rgba(255,255,255,.8);display:none;align-items:center;justify-content:center;z-index:70;flex-direction:column;gap:12px;font-size:14px;color:var(--txt2)}
 .busy.on{display:flex}
@@ -131,6 +132,55 @@ body.accueil .bar{justify-content:center}
 .tps input{text-align:center;padding:10px 4px}
 .tps span{color:var(--txt2);font-size:13px}
 .addrow{padding:12px 16px}
+/* ---------- éditeur de trace ---------- */
+#editeur{position:fixed;inset:0;z-index:60;background:#0b1620;display:none;flex-direction:column;color:#fff}
+#editeur.on{display:flex;animation:fondu .2s}
+#editeur .eh{display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 8px 8px}
+#editeur .eh b{font-size:16px}
+#editeur .eh button{border:0;background:none;color:#fff;font-size:15px;padding:8px 10px;cursor:pointer}
+#editeur .eh .ok{color:var(--or);font-weight:700}
+#editeur .zone{flex:1;position:relative;overflow:hidden;touch-action:none}
+#editeur canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
+#editeur .aide{font-size:13px;color:#A9B4BB;text-align:center;padding:6px 16px 0;min-height:24px}
+#editeur .outils{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));flex-wrap:wrap;justify-content:center}
+#editeur .outils button{border:1px solid #2c3d4a;background:#13212c;color:#fff;border-radius:20px;padding:9px 14px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px}
+#editeur .outils button.on{background:var(--or);border-color:var(--or);color:var(--nuit);font-weight:600}
+#editeur .outils button:disabled{opacity:.35}
+.tcard .edit{position:absolute;left:6px;bottom:6px;right:6px;border:0;border-radius:14px;background:rgba(210,179,86,.95);color:var(--nuit);font-size:12px;font-weight:600;padding:5px 0;cursor:pointer;z-index:2}
+.tcard .dess{font-size:12px;color:var(--bleu);background:none;border:0;padding:4px;cursor:pointer;text-decoration:underline}
+/* ---------- animations ---------- */
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes entreD{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes entreG{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes fondu{from{opacity:0}to{opacity:1}}
+@keyframes dessin{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes eclat{0%{box-shadow:0 0 0 0 rgba(210,179,86,.7)}100%{box-shadow:0 0 0 14px rgba(210,179,86,0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes part{to{opacity:0;transform:translateX(-30px);height:0;padding-top:0;padding-bottom:0;margin:0}}
+@keyframes secoue{0%,100%{transform:none}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+#home .mods .mod,#home h2,#home .moi,#toutSuppr{animation:monte .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+#home .mod{transition:transform .15s}
+#home .mod:not(.off):active{transform:scale(.97)}
+#home .mod .tag{animation:pop .35s .35s both}
+.screen.on.avance{animation:entreD .3s cubic-bezier(.2,.8,.2,1)}
+.screen.on.recule{animation:entreG .3s cubic-bezier(.2,.8,.2,1)}
+.steps i{transition:background-color .35s}
+.btn{transition:transform .12s,opacity .2s,background-color .2s}
+.btn:not(:disabled):active{transform:scale(.97)}
+.modal.on{animation:fondu .18s}
+.modal.on .box{animation:pop .24s cubic-bezier(.2,.9,.3,1.2)}
+#toast{transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);transform:translate(-50%,-10px)}
+#toast.on{transform:translate(-50%,0)}
+.busy.on{animation:fondu .2s}
+.tcard.neuf canvas{animation:dessin .9s cubic-bezier(.4,0,.2,1)}
+.tcard.neuf{animation:eclat .9s .5s}
+.scard.neuf{animation:monte .38s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+.scard.part{animation:part .3s ease-in forwards;overflow:hidden}
+.carousel .sl canvas{animation:fondu .35s both}
+.btn.prete{animation:pulse .6s 2}
+.lim.on{animation:secoue .35s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -147,14 +197,16 @@ body.accueil .bar{justify-content:center}
   <div class="moi"><div class="av">EM</div><div><b>Posts Émilie</b><span>Choisis le type de post à créer</span></div></div>
   <div id="mods"></div>
   <p class="hint" style="margin-top:14px">Les modules marqués « Bientôt » arrivent dans les prochaines versions.</p>
+  <button class="btn sec2" id="toutSuppr" style="margin-top:22px;color:#ED4956;display:none">Supprimer tous les brouillons</button>
 </div>
 <main>
   <!-- 1. Première slide -->
   <section class="screen" data-title="Première slide">
     <div class="preview"><canvas id="pv1" width="1080" height="1350"></canvas></div>
-    <div class="sec">
+    <div class="sec" id="secTraces">
       <h2 id="titreTraces">Tes traces Strava</h2>
       <p class="hint" id="hintTraces">Ajoute une capture d'écran de chaque parcours (Strava ou Garmin). La trace est détectée automatiquement, quelle que soit sa couleur.</p>
+      <label class="chk" id="sansTraceBox" style="display:none;margin:4px 0 10px"><input type="checkbox" id="sansTrace"> Pas de trace pour cette séance (piscine, tapis, home trainer…)</label>
       <div class="traces" id="traces"></div>
       <input type="file" id="fTrace" accept="image/*" hidden>
     </div>
@@ -166,7 +218,7 @@ body.accueil .bar{justify-content:center}
     </div>
     <div class="sec">
       <h2 id="hChrono">Ton chrono</h2>
-      <div class="time">
+      <div class="time" id="timeBox">
         <input type="number" id="hh" inputmode="numeric" min="0" max="99" placeholder="10"><span>h</span>
         <input type="number" id="mm" inputmode="numeric" min="0" max="59" placeholder="01"><span>min</span>
         <input type="number" id="ss" inputmode="numeric" min="0" max="59" placeholder="23"><span>s</span>
@@ -177,6 +229,34 @@ body.accueil .bar{justify-content:center}
       </select>
       <input type="text" id="sousLibre" placeholder="Ton texte" style="margin-top:8px;display:none" autocomplete="off">
       <p class="lim" id="sousLim">Limite atteinte : texte trop long.</p>
+      <div id="chiffresBox" style="display:none">
+        <label class="chk" style="margin:0 0 10px"><input type="checkbox" id="annee"> Récap de l'année (2 premières slides dorées, sans photo)</label>
+        <p class="hint" style="margin:-4px 0 4px">Ces chiffres font la 2ᵉ slide. Laisse vide ce qui ne sert pas.</p>
+        <div class="grid2">
+          <div><label class="f" for="cRun">Course (km)</label><input type="text" id="cRun" inputmode="decimal" placeholder="212" data-c="run"></div>
+          <div><label class="f" for="cBike">Vélo (km)</label><input type="text" id="cBike" inputmode="decimal" placeholder="640" data-c="bike"></div>
+          <div><label class="f" for="cSwim">Natation (km)</label><input type="text" id="cSwim" inputmode="decimal" placeholder="18" data-c="swim"></div>
+          <div><label class="f" for="cH">Heures d'entraînement</label><input type="text" id="cH" inputmode="decimal" placeholder="54" data-c="heures"></div>
+          <div><label class="f" for="cSe">Séances</label><input type="text" id="cSe" inputmode="numeric" placeholder="31" data-c="seances"></div>
+          <div><label class="f" for="cD">Dénivelé (m)</label><input type="text" id="cD" inputmode="numeric" placeholder="6400" data-c="dplus"></div>
+          <div id="cRaBox" style="display:none"><label class="f" for="cRa">Courses (compétitions)</label><input type="text" id="cRa" inputmode="numeric" placeholder="7" data-c="courses"></div>
+        </div>
+      </div>
+      <div id="objBox" style="display:none">
+        <p class="hint" style="margin:-4px 0 4px">Ces objectifs font la 2ᵉ slide, avec une barre de progression chacun. Jusqu'à 4.</p>
+          <label class="f" for="oL1">Objectif 1</label><input type="text" id="oL1" data-o="o1" placeholder="Run 200 km" autocomplete="off">
+          <div class="grid2"><div><label class="f" for="oV1">Visé</label><input type="text" id="oV1" data-o="v1" inputmode="decimal" placeholder="200"></div>
+          <div><label class="f" for="oR1">Réalisé</label><input type="text" id="oR1" data-o="r1" inputmode="decimal" placeholder="212"></div></div>
+          <label class="f" for="oL2">Objectif 2</label><input type="text" id="oL2" data-o="o2" placeholder="3 swims a week" autocomplete="off">
+          <div class="grid2"><div><label class="f" for="oV2">Visé</label><input type="text" id="oV2" data-o="v2" inputmode="decimal" placeholder="12"></div>
+          <div><label class="f" for="oR2">Réalisé</label><input type="text" id="oR2" data-o="r2" inputmode="decimal" placeholder="9"></div></div>
+          <label class="f" for="oL3">Objectif 3</label><input type="text" id="oL3" data-o="o3" placeholder="1 long ride a week" autocomplete="off">
+          <div class="grid2"><div><label class="f" for="oV3">Visé</label><input type="text" id="oV3" data-o="v3" inputmode="decimal" placeholder="4"></div>
+          <div><label class="f" for="oR3">Réalisé</label><input type="text" id="oR3" data-o="r3" inputmode="decimal" placeholder="4"></div></div>
+          <label class="f" for="oL4">Objectif 4</label><input type="text" id="oL4" data-o="o4" placeholder="Strength 2x / week" autocomplete="off">
+          <div class="grid2"><div><label class="f" for="oV4">Visé</label><input type="text" id="oV4" data-o="v4" inputmode="decimal" placeholder="8"></div>
+          <div><label class="f" for="oR4">Réalisé</label><input type="text" id="oR4" data-o="r4" inputmode="decimal" placeholder="6"></div></div>
+      </div>
       <div id="distBox" style="display:none">
         <label class="f" for="dist" id="distLab">Distance (km)</label>
         <input type="text" id="dist" inputmode="decimal" placeholder="12,4" autocomplete="off">
@@ -225,6 +305,18 @@ body.accueil .bar{justify-content:center}
 
 <div class="foot"><div class="in" id="footIn"></div></div>
 
+<div id="editeur">
+  <div class="eh"><button id="edAnnuler">Annuler</button><b>Retoucher la trace</b><button class="ok" id="edValider">Valider</button></div>
+  <div class="zone" id="edZone"><canvas id="edCan"></canvas></div>
+  <p class="aide" id="edAide">Dessine du doigt pour ajouter un tracé. Il s'accroche tout seul à la trace s'il démarre ou finit près d'elle.</p>
+  <div class="outils">
+    <button id="edCrayon" class="on">✏️ Ajouter</button>
+    <button id="edGomme">🧽 Effacer</button>
+    <button id="edRetour" disabled>↩︎ Annuler le geste</button>
+    <button id="edCapture" class="on">🗺️ Carte</button>
+    <button id="edVider">🗑️ Tout effacer</button>
+  </div>
+</div>
 <div class="modal" id="modal"><div class="box">
   <h3 id="mT">Supprimer le brouillon ?</h3><p id="mP">Les photos, les traces et les textes de ce post seront effacés. Cette action est définitive.</p>
   <button class="rouge" id="mOk">Supprimer</button><button id="mNo">Annuler</button>
@@ -354,7 +446,7 @@ function squelette(m,w,h){
     }
     if(jonction&&chemin.length<=Lp) for(const q of chemin) s[q]=0;
   }
-  return {s,W,H};
+  return {s,W,H,ox:x0-1,oy:y0-1};
 }
 
 /* ---------- v2 : couleurs multiples, raccord des trous, suppression des éléments isolés ---------- */
@@ -369,7 +461,8 @@ function masquesCouleur(data,n,o){
     const d=mx-mn; if(d===0||d*255<o.smin*mx) continue;
     let h; if(mx===r)h=60*((g-b)/d); else if(mx===g)h=60*((b-r)/d+2); else h=60*((r-g)/d+4);
     if(h<0)h+=360; h/=2;
-    if(o.large){ if(h<60||(h>=96&&h<125)||h>168) O[i]=1; }  // Garmin : rouge→vert du dégradé + bleu ; sans le vert-turquoise ni le violet/rose des textes de la carte
+    if(o.toutes){ if(h<125||h>168) O[i]=1; }       // Garmin avec liseré : toutes les couleurs vives sauf violet/rose (le liseré fait le tri)
+    else if(o.large){ if(h<60||(h>=100&&h<125)||h>168) O[i]=1; }  // Garmin : rouge→vert du dégradé + bleu ; sans le vert-turquoise ni le violet/rose des textes de la carte
     else if(h<=o.hmax||h>=170) O[i]=1; else if(h<=o.ymax) Y[i]=1;
   }
   return {O,Y};
@@ -445,19 +538,166 @@ function extremites(s,w,h,L){
   return res;
 }
 
+// Pastilles Garmin de départ (cercle vert ▶) et d'arrivée (épingle rouge ■) : un pictogramme blanc
+// entièrement entouré de vert vif ou de rouge vif. Leurs positions servent à ne jamais relier
+// le vrai départ et la vraie arrivée de la trace.
+let MARQUEURS=[], FOND_CLAIR=true, KM=[];
+// Repères kilométriques de Garmin : petits disques blancs numérotés posés sur la trace (ils la coupent)
+function trouverKm(it){
+  const {w,h,data:D}=it, n=w*h, m=new Uint8Array(n);
+  for(let i=0,p=0;i<n;i++,p+=4) if(D[p]>228&&D[p+1]>228&&D[p+2]>228) m[i]=1;
+  const {lab,n:nc,aires}=etiqueter(m,w,h), bb=new Map();
+  for(let i=0;i<n;i++){const l=lab[i]; if(!l) continue; const x=i%w,y=(i/w)|0; let r=bb.get(l); if(!r){r=[x,y,x,y];bb.set(l,r);}
+    if(x<r[0])r[0]=x; if(y<r[1])r[1]=y; if(x>r[2])r[2]=x; if(y>r[3])r[3]=y;}
+  const out=[], lo=0.022*Math.min(w,h*0.46), hi=0.075*Math.min(w,h*0.46);
+  for(const [l,r] of bb){ const bw=r[2]-r[0]+1, bh=r[3]-r[1]+1;
+    if(bw<lo||bw>hi||bh<lo||bh>hi||bw>1.25*bh||bh>1.25*bw) continue;
+    const f=aires[l]/(bw*bh); if(f<0.5||f>0.82) continue;               // disque (≈ 0,785) avec un chiffre dedans
+    const y=(r[1]+r[3])/2; if(y<0.1*h||y>0.9*h) continue;
+    // un vrai repère porte un numéro noir au centre
+    const cx=(r[0]+r[2])/2, rr=(bw+bh)/4; let tot=0, noir=0;
+    for(let yy=Math.round(y-0.55*rr);yy<=y+0.55*rr;yy++) for(let xx=Math.round(cx-0.55*rr);xx<=cx+0.55*rr;xx++){ const p=4*(yy*w+xx); tot++; if(Math.max(D[p],D[p+1],D[p+2])<110) noir++; }
+    if(noir<0.04*tot||noir>0.5*tot) continue;
+    out.push({x:cx,y,r:rr}); }
+  return out;
+}
+function trouverMarqueurs(it){
+  const {w,h,data:D}=it, n=w*h, m=new Uint8Array(n);
+  for(let i=0,p=0;i<n;i++,p+=4){ const r=D[p],g=D[p+1],b=D[p+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+    if(mx<110||d<0.5*mx) continue; let hh; if(mx===r) hh=60*((g-b)/d); else if(mx===g) hh=60*((b-r)/d+2); else hh=60*((r-g)/d+4); if(hh<0) hh+=360;
+    if((hh>=70&&hh<=150)||hh<=12||hh>=340) m[i]=1; }
+  const inv=new Uint8Array(n); for(let i=0;i<n;i++) inv[i]=m[i]?0:1;
+  const {lab,n:nc,aires}=etiqueter(inv,w,h), bord=new Uint8Array(nc+1), blanc=new Float64Array(nc+1), sx=new Float64Array(nc+1), sy=new Float64Array(nc+1);
+  for(let x=0;x<w;x++){bord[lab[x]]=1;bord[lab[(h-1)*w+x]]=1;} for(let y=0;y<h;y++){bord[lab[y*w]]=1;bord[lab[y*w+w-1]]=1;}
+  for(let i=0;i<n;i++){const l=lab[i]; if(!l||bord[l]) continue; const p=4*i; if(D[p]>200&&D[p+1]>200&&D[p+2]>200) blanc[l]++; sx[l]+=i%w; sy[l]+=(i/w)|0;}
+  const out=[], S=Math.max(w,h)/1600;
+  for(let l=1;l<=nc;l++){ if(bord[l]||aires[l]<40*S*S||aires[l]>900*S*S||blanc[l]<0.6*aires[l]) continue;
+    const y=sy[l]/aires[l]; if(y<0.1*h||y>0.85*h) continue;            // pas dans la barre d'état, la légende ni les boutons
+    out.push({x:sx[l]/aires[l],y,r:Math.sqrt(aires[l])}); }
+  return out;
+}
+// bout de trace qui correspond à un vrai départ ou une vraie arrivée (près d'une pastille)
+function presDeMarqueur(x,y,ep){ return MARQUEURS.some(m=>Math.hypot(x-m.x,y-m.y)<=5*m.r+3*ep); }
+// Le trou est-il « bizarre » ? Sur une carte claire, on regarde si quelque chose cache la trace dans le trou :
+// texte, icône, pastille… (pixels sombres ou couleurs des libellés). Un trou sur du fond de carte vide
+// est sans doute un vrai bout de trace.
+function trouMasque(it,M,x0,y0,x1,y1,ep){
+  const {w,h,data:D}=it, d=Math.hypot(x1-x0,y1-y0), N=Math.max(3,Math.round(d/Math.max(2,ep/2))), r=Math.max(2,Math.round(ep));
+  let pts=0, caches=0;
+  for(let k=0;k<=N;k++){ const t=k/N, x=Math.round(x0+(x1-x0)*t), y=Math.round(y0+(y1-y0)*t);
+    if(Math.hypot(x-x0,y-y0)<2*ep||Math.hypot(x-x1,y-y1)<2*ep) continue; pts++;
+    let cache=false;
+    for(let yy=Math.max(0,y-r);yy<=Math.min(h-1,y+r)&&!cache;yy++) for(let xx=Math.max(0,x-r);xx<=Math.min(w-1,x+r);xx++){
+      const i=yy*w+xx; if(M[i]) continue;
+      if((xx>2&&M[i-3])||(xx<w-3&&M[i+3])||(yy>2&&M[i-3*w])||(yy<h-3&&M[i+3*w])) continue;   // liseré de la trace elle-même
+      const p=4*i, R=D[p],G=D[p+1],B=D[p+2], mx=Math.max(R,G,B), mn=Math.min(R,G,B);
+      if(mx<120||(mx-mn>0.45*mx&&B>G&&R>G)){ cache=true; break; } }
+    if(cache) caches++; }
+  return pts? caches/pts : 1;
+}
+// règle commune à tous les raccords tardifs : jamais entre départ et arrivée ; un grand trou doit être caché par quelque chose
+// trace une liaison douce entre deux bouts : part dans l'axe du premier, arrive dans l'axe du second
+function relierCourbe(M,w,h,a,b,r,kf=1/3){
+  const d=Math.hypot(b.x-a.x,b.y-a.y);
+  if(!a.ok||!b.ok||d<3){ tracerSegment(M,w,h,a.x,a.y,b.x,b.y,r); return; }
+  const k=d*kf, p1=[a.x+a.ux*k,a.y+a.uy*k], p2=[b.x+b.ux*k,b.y+b.uy*k], N=Math.max(4,Math.ceil(d/4)); let px=a.x,py=a.y;
+  for(let t=1;t<=N;t++){ const u=t/N,v=1-u;
+    const x=v*v*v*a.x+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*b.x, y=v*v*v*a.y+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*b.y;
+    tracerSegment(M,w,h,Math.round(px),Math.round(py),Math.round(x),Math.round(y),r); px=x; py=y; }
+}
+// relie par (cx,cy) toutes les arrivées de la trace dans l'anneau r0..r1 autour de ce point
+function relierArrivees(M,w,h,cx,cy,r0,r1,ep,opposes=false){
+  const bins=new Float64Array(24), bx=new Float64Array(24), by=new Float64Array(24);
+  for(let y=Math.max(0,Math.floor(cy-r1));y<Math.min(h,cy+r1);y++) for(let x=Math.max(0,Math.floor(cx-r1));x<Math.min(w,cx+r1);x++){
+    const d=Math.hypot(x-cx,y-cy); if(d<=r0||d>r1||!M[y*w+x]) continue;
+    const b=Math.floor(((Math.atan2(y-cy,x-cx)+Math.PI)/(2*Math.PI))*24)%24; bins[b]++; bx[b]+=x; by[b]+=y; }
+  const seuil=0.15*ep*ep, arr=[]; let start=-1;
+  for(let b=0;b<24;b++) if(bins[b]<seuil){ start=b; break; }
+  if(start<0) return 0;
+  let cur=null;
+  for(let t=1;t<=24;t++){ const b=(start+t)%24;
+    if(bins[b]>=seuil){ if(!cur) cur={n:0,x:0,y:0}; cur.n+=bins[b]; cur.x+=bx[b]; cur.y+=by[b]; }
+    else if(cur){ if(cur.n>=ep*ep*0.6) arr.push(cur); cur=null; } }
+  if(arr.length<2) return arr.length;
+  if(opposes){
+    // passage sous une pastille : on ne relie que deux arrivées venant de côtés nettement opposés
+    let best=null, bd=0;
+    for(let i=0;i<arr.length;i++) for(let j=i+1;j<arr.length;j++){
+      const a1=Math.atan2(arr[i].y/arr[i].n-cy,arr[i].x/arr[i].n-cx), a2=Math.atan2(arr[j].y/arr[j].n-cy,arr[j].x/arr[j].n-cx);
+      let dd=Math.abs(a1-a2); if(dd>Math.PI) dd=2*Math.PI-dd; if(dd>bd){bd=dd; best=[arr[i],arr[j]];} }
+    if(!best||bd<110*Math.PI/180) return 1;
+    arr.length=0; arr.push(...best);
+  }
+  for(const a of arr) tracerSegment(M,w,h,Math.round(a.x/a.n),Math.round(a.y/a.n),Math.round(cx),Math.round(cy),Math.max(1,0.45*ep));
+  return arr.length;
+}
+// départ et arrivée au même endroit (boucle) : on ne relie jamais rien sous ces pastilles
+function departEgalArrivee(){ if(MARQUEURS.length===1) return true;   // une seule pastille visible : l'autre est cachée dessous
+  for(let i=0;i<MARQUEURS.length;i++) for(let j=i+1;j<MARQUEURS.length;j++){ const a=MARQUEURS[i], b=MARQUEURS[j];
+  if(Math.hypot(a.x-b.x,a.y-b.y)<=8*Math.max(a.r,b.r)) return true; } return false; }
+function raccordPermisMarqueur(a,b,ep){
+  const d=Math.hypot(b.x-a.x,b.y-a.y); if(d<1) return false;
+  const ma=MARQUEURS.find(m=>Math.hypot(a.x-m.x,a.y-m.y)<=5*m.r+3*ep), mb=MARQUEURS.find(m=>Math.hypot(b.x-m.x,b.y-m.y)<=5*m.r+3*ep);
+  if(!ma&&!mb) return true;
+  if(ma!==mb||!a.ok||!b.ok) return false;
+  const dx=b.x-a.x, dy=b.y-a.y, c1=(dx*a.ux+dy*a.uy)/d, c2=(-dx*b.ux-dy*b.uy)/d;
+  return c1>=0.6&&c2>=0.6&&d<=5*ma.r+8*ep;
+}
+function raccordPermis(it,M,a,b,ep){
+  const d=Math.hypot(b.x-a.x,b.y-a.y);
+  const ma=MARQUEURS.find(m=>Math.hypot(a.x-m.x,a.y-m.y)<=5*m.r+3*ep), mb=MARQUEURS.find(m=>Math.hypot(b.x-m.x,b.y-m.y)<=5*m.r+3*ep);
+  if(ma||mb){
+    // seule exception : la trace passe sous la pastille (deux bouts alignés de part et d'autre, trou de la taille de la pastille)
+    if(ma!==mb||!a.ok||!b.ok) return false;
+    const dx=b.x-a.x, dy=b.y-a.y, c1=(dx*a.ux+dy*a.uy)/d, c2=(-dx*b.ux-dy*b.uy)/d;
+    return c1>=0.6&&c2>=0.6&&d<=5*ma.r+8*ep;
+  }
+  if(d<=4*ep) return true;
+  if(!FOND_CLAIR) return d<=8*ep;
+  return trouMasque(it,M,a.x,a.y,b.x,b.y,ep)>=0.3;
+}
+
 // Pipeline complet : renvoie le masque final de la trace (ou null)
 // Essaie la trace orange (Strava) puis une trace de couleur quelconque (Garmin : bleu, dégradé d'allure, rouge…)
 // et garde la plus convaincante.
+// longueur du plus grand morceau continu de la trace (squelette) : récompense une trace d'un seul tenant
+function longueurPrincipale(m,w,h){ if(!m) return 0; const sq=squelette(m,w,h), {lab,n:nc,aires}=etiqueter(sq.s,sq.W,sq.H);
+  let mx=0; for(let k=1;k<=nc;k++) if(aires[k]>mx) mx=aires[k]; return mx*Math.max(w,h)/Math.max(sq.W,sq.H); }
 function longueurTrace(m,w,h){ if(!m) return 0; const sq=squelette(m,w,h); let n=0; for(const v of sq.s) if(v) n++; return n*Math.max(w,h)/Math.max(sq.W,sq.H); }
 function detecterTrace(it){
   const w=it.w,h=it.h;
   const itA={w,h,data:it.data}, itB={w,h,data:it.data};
+  // luminosité médiane de la carte : Strava en mode sombre (fond foncé) ou carte claire (Garmin, Strava clair)
+  const hist=new Uint32Array(256); for(let i=0;i<w*h;i+=7){const p=4*i; hist[Math.max(it.data[p],it.data[p+1],it.data[p+2])]++;}
+  let cum=0,tot=0; for(const v of hist) tot+=v; let med=0; for(let v=0;v<256;v++){cum+=hist[v]; if(cum>=tot/2){med=v;break;}}
+  const fini=(m,src)=>{ it.epaisseurDetectee=src.epaisseurDetectee; it.boites=src.boites; return m; };
+  FOND_CLAIR=med>=110; MARQUEURS=FOND_CLAIR?trouverMarqueurs(it):[]; KM=FOND_CLAIR?trouverKm(it):[];
+  if(window.DBG) console.log('marqueurs',MARQUEURS.map(m=>Math.round(m.x)+','+Math.round(m.y)).join(' '));
+  // 1. Garmin d'abord (Émilie utilise surtout Garmin) : trace colorée bordée d'un liseré noir continu
+  let B1=null,B2=null,p1=0,p2=0; const itB2={w,h,data:it.data};
+  if(med>=110){
+    const G1=extraireTraceV2(itB,{large:true,toutes:true,smin:110,vmin:110,ferme:1,raccord:15,isole:15});
+    const G2=extraireTraceV2(itB2,{large:true,toutes:true,smin:140,vmin:70,ferme:1,raccord:15,isole:15});
+    const q1=longueurPrincipale(G1,w,h), q2=longueurPrincipale(G2,w,h);
+    const [Bm,itm,pm]=q2>1.1*q1?[G2,itB2,q2]:[G1,itB,q1];
+    if(window.DBG) console.log('garmin d\'abord',Math.round(pm),'bord',(itm.scoreBord||0).toFixed(2));
+    if(Bm&&(itm.scoreBord||0)>=0.35&&pm>0.25*Math.max(w,h)) return fini(Bm,itm);
+    itB.scoreBord=itB2.scoreBord=0;
+  }
+  // 2. Sinon : trace orange/rouge (Strava, ou nage Garmin en trait rouge fin sans liseré)
   const A=extraireTraceV2(itA,{hmax:15,ymax:32,jaune:true,smin:140,vmin:140,ferme:1,raccord:15,isole:15});
-  const B=extraireTraceV2(itB,{large:true,smin:130,vmin:110,ferme:1,raccord:15,isole:15});
-  const lA=longueurTrace(A,w,h), lB=longueurTrace(B,w,h);
-  if(window.DBG) console.log('orange',Math.round(lA),'garmin',Math.round(lB));
-  // la trace orange suffit si elle représente l'essentiel de ce que voit le mode large
-  const res=(lA>0&&(lA>=0.9*Math.max(w,h)||lA>=0.55*lB))?[A,itA]:[B,itB];
+  const lA=longueurTrace(A,w,h);
+  if(A&&med<110&&lA>0.3*Math.max(w,h)) return fini(A,itA);   // Strava sombre
+  // deux réglages pour le mode large : traits clairs (seuil de luminosité haut) ou traits foncés (bleu nuit)
+  if(!B1){ B1=extraireTraceV2(itB,{large:true,smin:130,vmin:110,ferme:1,raccord:15,isole:15});
+    B2=extraireTraceV2(itB2,{large:true,smin:140,vmin:70,ferme:1,raccord:15,isole:15});
+    p1=longueurPrincipale(B1,w,h); p2=longueurPrincipale(B2,w,h); }
+  const [B,itBb,pB]=p2>1.1*p1?[B2,itB2,p2]:[B1,itB,p1];
+  const lB=longueurTrace(B,w,h), pA=longueurPrincipale(A,w,h);
+  if(window.DBG) console.log('orange',Math.round(pA),'garmin',Math.round(pB),'(',Math.round(p1),Math.round(p2),') fond',med);
+  // fond sombre : la trace orange de Strava ; fond clair : le mode large s'il voit nettement plus de trace
+  // (sur Garmin, les passages rapides orange/rouges ne sont qu'une partie de la trace)
+  const res=lA>0&&(med<110?true:pB<=1.4*pA)?[A,itA]:[B,itBb];
   it.epaisseurDetectee=res[1].epaisseurDetectee; it.boites=res[1].boites;
   return res[0];
 }
@@ -466,11 +706,22 @@ function extraireTraceV2(it,o){
   const {O,Y}=masquesCouleur(it.data,n,o);
 
   // 1. Épaisseur typique du trait orange
+  // mesurée seulement sur les gros morceaux : les lettres des libellés de la carte (traits fins) ne comptent pas
   const dO=distance(O,w,h), sO=squeletteComplet(O,w,h), vals=[];
-  for(let i=0;i<n;i++) if(sO[i]) vals.push(dO[i]);
+  // (et les grandes surfaces pleines — mer, récif — non plus : on ne garde que les morceaux en forme de trait)
+  { const {lab:lO,n:nO,aires:aO}=etiqueter(O,w,h), L=new Float64Array(nO+1), sd=new Float64Array(nO+1);
+    for(let i=0;i<n;i++) if(sO[i]&&lO[i]){ L[lO[i]]++; sd[lO[i]]+=dO[i]; }
+    const trait=k=>L[k]>0&&aO[k]<=2.5*L[k]*Math.max(1,2*sd[k]/L[k]);
+    let Lmx=0; for(let k=1;k<=nO;k++) if(trait(k)&&L[k]>Lmx) Lmx=L[k];
+    for(let i=0;i<n;i++){ const k=lO[i]; if(sO[i]&&k&&trait(k)&&L[k]>=0.1*Lmx) vals.push(dO[i]); }
+    if(vals.length<10) for(let i=0;i<n;i++) if(sO[i]) vals.push(dO[i]); }
   if(vals.length<10) return null;
   vals.sort((a,b)=>a-b);
-  const ep=Math.max(2,2*vals[vals.length>>1]);       // épaisseur en px
+  // médiane de tout le masque, et médiane des seuls traits longs : si elles divergent fortement, c'est que
+  // des libellés écrits en couleur faussent la première (captures iPhone en haute définition)
+  const tous=[]; for(let i=0;i<n;i++) if(sO[i]) tous.push(dO[i]); tous.sort((a,b)=>a-b);
+  const epTous=Math.max(2,2*tous[tous.length>>1]), epTraits=Math.max(2,2*vals[vals.length>>1]);
+  const ep=epTraits>2.5*epTous?epTraits:epTous;       // épaisseur en px
   it.epaisseurDetectee=ep;
 
   // 2. Jaune : on ne garde que les petits éléments (pointillés), pas les médailles ni les icônes
@@ -504,6 +755,80 @@ function extraireTraceV2(it,o){
     for(const [l,r] of bb) if(Math.hypot(r[2]-r[0],r[3]-r[1])<lim) petit[l]=1;
     for(let i=0;i<n;i++) if(petit[lab[i]]) M[i]=0;
   }
+  // 2a. Mode Garmin : les pastilles départ / arrivée repérées sur la capture sont effacées (avec la pointe
+  //     de l'épingle) : ce qui reste de la trace s'arrête net à côté, et ces bouts ne seront jamais reliés
+  if(o.large) for(const mk of MARQUEURS){
+    const R=2.1*mk.r+2, bas=5*mk.r+ep;            // tête de l'épingle, puis sa pointe vers le bas
+    for(let y=Math.max(0,Math.floor(mk.y-R));y<Math.min(h,mk.y+bas);y++) for(let x=Math.max(0,Math.floor(mk.x-R));x<Math.min(w,mk.x+R);x++){
+      const dy=y<mk.y?(mk.y-y)/R:(y-mk.y)/bas; if(((x-mk.x)/R)**2+dy*dy>1) continue;
+      // seulement les pixels de la pastille elle-même (vert ou rouge vif) : la trace bleue à côté reste intacte
+      const p=4*(y*w+x), r=it.data[p], g=it.data[p+1], b=it.data[p+2];
+      if((g>r+25&&g>b+25)||(r>g+60&&r>b+40)) M[y*w+x]=0; }
+  }
+  // 2a'. Mode Garmin : un repère kilométrique posé sur la trace la coupe. On regarde par où la trace
+  //      arrive autour du disque, et on relie ces arrivées par son centre : la trace passe à travers, comme en vrai.
+  if(o.large){
+    const boucle=departEgalArrivee();
+    const kmOk=KM.filter(k=>!(boucle&&MARQUEURS.some(m=>Math.hypot(k.x-m.x,k.y-m.y)<=5*m.r+3*ep)));   // pas sur la ligne départ/arrivée d'une boucle
+    // repères empilés (3, 6, 9… au même endroit sur un aller-retour) : ils se touchent et cachent la trace d'un bout à l'autre
+    const touche=k=>{ const R=k.r+2.5*ep; for(let y=Math.max(0,Math.floor(k.y-R));y<Math.min(h,k.y+R);y+=2) for(let x=Math.max(0,Math.floor(k.x-R));x<Math.min(w,k.x+R);x+=2){
+      const d=Math.hypot(x-k.x,y-k.y); if(d>k.r&&d<=R&&M[y*w+x]) return true; } return false; };
+    const surTrace=kmOk.map(touche);
+    // groupes de repères qui se touchent (doublons superposés exclus : centres presque confondus)
+    const par=kmOk.map((_,i)=>i), racine=i=>par[i]===i?i:(par[i]=racine(par[i])), liens=[];
+    for(let i=0;i<kmOk.length;i++) for(let j=i+1;j<kmOk.length;j++){ const a=kmOk[i], b=kmOk[j], d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<0.8*Math.max(a.r,b.r)||d>a.r+b.r+ep) continue; liens.push([i,j]); par[racine(i)]=racine(j); }
+    const nTouche=new Map(); kmOk.forEach((k,i)=>{ if(surTrace[i]) nTouche.set(racine(i),(nTouche.get(racine(i))||0)+1); });
+    for(const [i,j] of liens){ if((nTouche.get(racine(i))||0)<2) continue;          // la chaîne doit être posée sur la trace à ses deux bouts
+      const a=kmOk[i], b=kmOk[j]; tracerSegment(M,w,h,Math.round(a.x),Math.round(a.y),Math.round(b.x),Math.round(b.y),Math.max(1,0.45*ep)); }
+    for(const k of kmOk) relierArrivees(M,w,h,k.x,k.y,k.r,k.r+2.5*ep,ep);
+    // une pastille de départ (ou d'arrivée) loin de l'autre : si la trace arrive de plusieurs côtés sous la pastille,
+    // c'est qu'elle passe dessous (on y repasse plus tard) : on relie ces arrivées par la pointe de l'épingle
+    if(!boucle) for(const m of MARQUEURS) relierArrivees(M,w,h,m.x,m.y+2.5*m.r,1.2*m.r,3.5*m.r+2*ep,ep,true);
+  }
+  // 2b'. Mode Garmin : la légende « Plus lente ▬ Plus rapide » (barre horizontale bleu → rouge) n'est pas la trace
+  if(o.large){
+    const {lab,n:nc,aires}=etiqueter(M,w,h), bb=new Map();
+    for(let i=0;i<n;i++){const l=lab[i]; if(!l) continue; const x=i%w,y=(i/w)|0; let r=bb.get(l); if(!r){r=[x,y,x,y];bb.set(l,r);}
+      if(x<r[0])r[0]=x; if(y<r[1])r[1]=y; if(x>r[2])r[2]=x; if(y>r[3])r[3]=y;}
+    const D=it.data, teinte=(x0,x1,y0,y1)=>{let b=0,rr=0,t=0; for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){const i=y*w+x; if(!M[i]) continue; t++;
+      const p=4*i, R=D[p],G=D[p+1],B=D[p+2]; if(B>R+40&&B>G) b++; else if(R>G+60&&R>B+40) rr++;} return t?[b/t,rr/t]:[0,0];};
+    // morceaux plats et pleins ; la barre peut être coupée en deux là où le bleu passe au vert
+    const plats=[...bb].filter(([l,r])=>{const bw=r[2]-r[0]+1, bh=r[3]-r[1]+1; return bh<=bw/2.5&&aires[l]>=0.7*bw*bh;})
+      .map(([l,r])=>({ls:[l],r:r.slice()})).sort((a,b)=>a.r[0]-b.r[0]);
+    const groupes=[];
+    for(const p of plats){ const g=groupes.find(g=>Math.abs(g.r[1]-p.r[1])<=3&&Math.abs(g.r[3]-p.r[3])<=3&&p.r[0]-g.r[2]<=8&&p.r[0]>=g.r[0]);
+      if(g){ g.ls.push(...p.ls); g.r[2]=Math.max(g.r[2],p.r[2]); } else groupes.push(p); }
+    for(const g of groupes){ const r=g.r, bw=r[2]-r[0]+1, bh=r[3]-r[1]+1;
+      if(bw<6*ep||bh>bw/5) continue;
+      const q=bw/4|0, g1=teinte(r[0],r[0]+q,r[1],r[3]), g2=teinte(r[2]-q,r[2],r[1],r[3]);
+      if(g1[0]>0.5&&g2[1]>0.5){ const set=new Set(g.ls); for(let i=0;i<n;i++) if(set.has(lab[i])) M[i]=0; }
+    }
+  }
+  // 2b°. Mode Garmin : la trace Garmin est bordée d'un liseré noir continu. On mesure, pour chaque morceau,
+  //      la part de son contour qui touche un pixel sombre juste à l'extérieur ; textes, icônes, pastilles
+  //      et légende n'ont pas ce liseré et sont retirés.
+  if(o.large){
+    const D=it.data, sombre=j=>{const p=4*j; return Math.max(D[p],D[p+1],D[p+2])<105;};
+    const {lab,n:nc,aires}=etiqueter(M,w,h), bord=new Float64Array(nc+1), noir=new Float64Array(nc+1);
+    for(let y=1;y<h-1;y++) for(let x=1;x<w-1;x++){ const i=y*w+x, l=lab[i]; if(!l) continue;
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ if(M[i+dy*w+dx]) continue;
+        bord[l]++; let ok=false; for(let k=1;k<=3&&!ok;k++){const xx=x+dx*k,yy=y+dy*k; if(xx<0||yy<0||xx>=w||yy>=h) break; if(sombre(yy*w+xx)) ok=true;}
+        if(ok) noir[l]++; break; } }
+    // score : sur les morceaux en forme de trait (pas les grandes surfaces pleines), pondéré par leur contour
+    let tb=0,tn=0; for(let l=1;l<=nc;l++){ if(!bord[l]||aires[l]>2*ep*bord[l]||aires[l]<ep*ep) continue; tb+=bord[l]; tn+=noir[l]; }
+    it.scoreBord=tb?tn/tb:0;                       // moyenne pondérée par la taille : les gros morceaux comptent
+    if(window.DBG) console.log('bord',it.scoreBord.toFixed(2));
+    if(it.scoreBord>0.35) for(let i=0;i<n;i++){ const l=lab[i]; if(l&&bord[l]>0&&noir[l]/bord[l]<0.3) M[i]=0; }
+  }
+  // 2b''. Mode Garmin : les grandes surfaces pleines (récif, lac coloré, icône) sont effacées, avec une marge ;
+  //       un trait double reste bien plus fin et n'est pas touché
+  if(o.large){
+    const d=distance(M,w,h), lim=4*ep; let coeur=new Uint8Array(n), nb=0;
+    for(let i=0;i<n;i++) if(d[i]>lim){coeur[i]=1;nb++;}
+    if(nb){ const k=2*Math.round(lim)+1; coeur=dilater(coeur,w,h,noyauEllipse(k)); for(let i=0;i<n;i++) if(coeur[i]) M[i]=0; }
+  }
+
   // 2c. Mode Garmin : on efface les pastilles départ / arrivée. On les reconnaît à leur pictogramme blanc
   //     (▶ ou ■) : un petit trou blanc entièrement entouré de couleur.
   if(o.large){
@@ -566,11 +891,13 @@ function extraireTraceV2(it,o){
   // 5. Raccord des trous (sous les textes, médailles, icônes)
   //    Chaque extrémité cherche devant elle (cône de 55°) un autre morceau de trace.
   //    Priorité aux paires d'extrémités qui se font face ; appariement glouton par score.
-  const R=o.raccord*ep, R2=Math.min(R,6*ep), rTrait=Math.max(1,ep*0.4);
+  // trace Garmin à liseré : textes et icônes déjà retirés, on peut chercher les morceaux plus loin
+  const R=o.large&&(it.scoreBord||0)>0.35?Math.max(o.raccord*ep,0.06*Math.max(w,h)):o.raccord*ep, R2=Math.min(R,6*ep), rTrait=Math.max(1,ep*0.4);
   const cosPix=Math.cos(40*Math.PI/180), cosMax=Math.cos(70*Math.PI/180), cosMeme=Math.cos(55*Math.PI/180);
   if(R>0) for(let iter=0;iter<60;iter++){
     const s=squeletteComplet(M,w,h), {lab}=etiqueter(s,w,h);
     const ext=extremites(s,w,h,Math.max(4,Math.round(2.5*ep)));
+    for(const e of ext) if(presDeMarqueur(e.x,e.y,ep)) e.fin=true;
     const extIdx=new Map(); ext.forEach((e,k)=>{e.k=k;extIdx.set(e.i,e);});
     const cands=[];
     for(const e of ext){
@@ -582,6 +909,7 @@ function extraireTraceV2(it,o){
         const dx=x-e.x,dy=y-e.y,dist=Math.hypot(dx,dy); if(dist<2||dist>R) continue;
         const c=(dx*e.ux+dy*e.uy)/dist; if(c<cosMax) continue;
         const f=extIdx.get(j), meme=lab[j]===lab[e.i];
+        if((e.fin||(f&&f.fin))&&!(f&&raccordPermisMarqueur(e,f,ep))) continue;   // départ / arrivée : seulement si la trace passe sous la pastille
         if(f){
           if(meme&&c<cosMeme) continue;
           let score=dist*(1+(1-c)*2);
@@ -606,7 +934,7 @@ function extraireTraceV2(it,o){
       const la=lab[c.e.i], lb=c.lt;
       if(la!==lb){const key=la<lb?la+'-'+lb:lb+'-'+la; if(paires.has(key)) continue; paires.add(key);}
       used.add(c.e.k); if(c.t) used.add(c.t.k);
-      tracerSegment(M,w,h,c.e.x,c.e.y,c.x,c.y,rTrait); nb++;
+      if(c.t) relierCourbe(M,w,h,c.e,c.t,rTrait); else tracerSegment(M,w,h,c.e.x,c.e.y,c.x,c.y,rTrait); nb++;
     }
     if(window.DBG) console.log('iter',iter,'liens',nb,'cands',cands.length);
     if(!nb) break;
@@ -621,13 +949,14 @@ function extraireTraceV2(it,o){
     const Rf=1.4*R, ext=extremites(s,w,h,4), Ri=Math.ceil(Rf);
     let best=null,bd=Infinity;
     for(const e of ext){
-      const l=lab[e.i]; if(l===main||aires[l]<3*ep) continue;
+      const l=lab[e.i]; if(l===main||aires[l]<3*ep||presDeMarqueur(e.x,e.y,ep)) continue;
       for(let y=Math.max(0,e.y-Ri);y<=Math.min(h-1,e.y+Ri);y++)for(let x=Math.max(0,e.x-Ri);x<=Math.min(w-1,e.x+Ri);x++){
         const j=y*w+x; if(lab[j]!==main) continue;
         const d=Math.hypot(x-e.x,y-e.y); if(d<bd){bd=d;best=[e.x,e.y,x,y];}
       }
     }
     if(!best||bd>Rf) break;
+    if(!raccordPermis(it,M,{x:best[0],y:best[1]},{x:best[2],y:best[3]},ep)) break;
     tracerSegment(M,w,h,best[0],best[1],best[2],best[3],rTrait);
   }
 
@@ -648,8 +977,126 @@ function extraireTraceV2(it,o){
     for(const [d,a,b] of paires){
       if(used.has(a)||used.has(b)) continue;
       if(geo(ext[a],ext[b])<lim) continue;
+      if(!raccordPermis(it,M,ext[a],ext[b],ep)) continue;
       used.add(a);used.add(b);
       tracerSegment(M,w,h,ext[a].x,ext[a].y,ext[b].x,ext[b].y,rTrait);
+    }
+  }
+
+  // 5c'. Noms de rue écrits sur la trace, dans son axe : la trace s'interrompt sur toute la longueur du nom,
+  //      mais les deux bouts sont parfaitement alignés, face à face. On les relie en ligne droite,
+  //      même loin, si le trou est bien caché par un texte (et jamais au départ / à l'arrivée).
+  for(let iter=0;iter<12;iter++){
+    const s=squeletteComplet(M,w,h), ext=extremites(s,w,h,Math.max(12,Math.round(8*ep))).filter(e=>e.ok);   // direction lue loin du bout (les petits crochets au bord d'un texte ne comptent pas)
+    const {lab,n:nl,aires:al}=etiqueter(s,w,h), maxA=0.22*Math.max(w,h), paires=[];
+    let mainL=1; for(let k=2;k<=nl;k++) if(al[k]>al[mainL]) mainL=k;
+    const utile=(e,f)=>lab[e.i]===mainL||lab[f.i]===mainL||(al[lab[e.i]]>=0.1*al[mainL]&&al[lab[f.i]]>=0.1*al[mainL]);   // on ne relie pas deux débris entre eux
+    for(let a=0;a<ext.length;a++) for(let b=a+1;b<ext.length;b++){
+      const e=ext[a], f=ext[b], dx=f.x-e.x, dy=f.y-e.y, d=Math.hypot(dx,dy); if(d<2||d>maxA) continue;
+      const c1=(dx*e.ux+dy*e.uy)/d, c2=(-dx*f.ux-dy*f.uy)/d, cc=e.ux*(-f.ux)+e.uy*(-f.uy);
+      if(Math.min(c1,c2)<0.3||c1+c2<1.3) continue;             // face à face : l'un au moins bien dans l'axe, l'autre pas à contresens
+      const lat=Math.abs(dx*e.uy-dy*e.ux); if(lat>Math.max(2*ep,0.3*d)) continue;   // écart latéral : les deux bouts suivent le même axe (la rue peut tourner un peu)
+      if(!utile(e,f)) continue;
+      paires.push([d,e,f,lab[e.i]===lab[f.i]]); }
+    paires.sort((p,q)=>p[0]-q[0]);
+    const pris=new Set(); let nb=0;
+    for(const [d,e,f,meme] of paires){
+      if(pris.has(e.i)||pris.has(f.i)) continue;
+      if(meme&&d<6*ep) continue;                       // petit trou dans le même morceau : déjà traité plus haut
+      if(!raccordPermis(it,M,e,f,ep)) continue;
+      pris.add(e.i); pris.add(f.i); relierCourbe(M,w,h,e,f,rTrait); nb++;
+      if(window.DBG) console.log('nom de rue enjambé',Math.round(d),'px');
+    }
+    // demi-tour caché (sous un repère kilométrique, un nom…) : deux bouts côte à côte, partant dans le même sens
+    const s2=squeletteComplet(M,w,h), ext2=extremites(s2,w,h,Math.max(12,Math.round(8*ep))).filter(e=>e.ok&&!pris.has(e.i)), pris2=new Set();
+    const ut=[];
+    for(let a=0;a<ext2.length;a++) for(let b=a+1;b<ext2.length;b++){ const e=ext2[a], f=ext2[b], dx=f.x-e.x, dy=f.y-e.y, d=Math.hypot(dx,dy);
+      if(d<2*ep||d>8*ep) continue; if(e.ux*f.ux+e.uy*f.uy<0.8) continue;            // même sens
+      const av=Math.abs((dx*e.ux+dy*e.uy)/d); if(av>0.5) continue;                     // côte à côte, pas l'un derrière l'autre
+      ut.push([d,e,f]); }
+    ut.sort((p,q)=>p[0]-q[0]);
+    for(const [d,e,f] of ut){ if(pris2.has(e.i)||pris2.has(f.i)) continue; if(!raccordPermis(it,M,e,f,ep)) continue;
+      pris2.add(e.i); pris2.add(f.i); relierCourbe(M,w,h,e,f,rTrait,0.9); nb++;
+      if(window.DBG) console.log('demi-tour caché relié',Math.round(d),'px'); }
+    if(!nb) break;
+  }
+
+  // 5d. Trous restants entre deux parties de la trace : on relie chaque morceau significatif au reste,
+  //     par la jonction la plus logique — les deux bouts qui se font face (en prolongeant leur direction),
+  //     tracée en courbe douce qui part dans l'axe de chaque bout.
+  {
+    const maxD=0.15*Math.max(w,h), yHaut=0.11*h, yBas=0.94*h;   // pas de raccord vers la barre d'état ou les boutons du téléphone
+    for(let iter=0;iter<25;iter++){
+      const s=squeletteComplet(M,w,h), {lab,n:nc,aires}=etiqueter(s,w,h);
+      if(nc<2) break;
+      let main=1; for(let k=2;k<=nc;k++) if(aires[k]>aires[main]) main=k;
+      const minL=Math.max(10*ep,0.08*aires[main]);
+      const ext=extremites(s,w,h,Math.max(6,Math.round(3*ep)));
+      // un texte a beaucoup de bouts pour sa longueur ; un morceau de trace en a deux ou trois
+      const nbBouts=new Map(); for(const e of ext) nbBouts.set(lab[e.i],(nbBouts.get(lab[e.i])||0)+1);
+      const lisse=l=>(nbBouts.get(l)||0)<=3+aires[l]/(10*ep);
+      const extM=ext.filter(e=>lab[e.i]===main), extA=ext.filter(e=>lab[e.i]!==main&&aires[lab[e.i]]>=minL&&lisse(lab[e.i])&&e.y>yHaut&&e.y<yBas);
+      if(!extA.length){
+        // plus de morceau séparé : un dernier trou peut se trouver à l'intérieur de la trace principale
+        // (deux bouts qui se font face, alors qu'ils sont très éloignés en suivant la trace)
+        if(iter>0||!extM.length) break;
+        const lim=Math.round(4*maxD), geo=(e,f)=>{ const seen=new Map([[e.i,0]]), q=[e.i];
+          for(let k=0;k<q.length;k++){const i=q[k], dd=seen.get(i); if(i===f.i) return dd; if(dd>=lim) continue; const x=i%w,y=(i/w)|0;
+            for(const [dx,dy] of VOIS){const xx=x+dx,yy=y+dy; if(xx<0||yy<0||xx>=w||yy>=h) continue; const j=yy*w+xx; if(s[j]&&!seen.has(j)){seen.set(j,dd+1);q.push(j);}}}
+          return Infinity; };
+        const paires=[];
+        for(let a=0;a<extM.length;a++) for(let b=a+1;b<extM.length;b++){ const e=extM[a], f=extM[b]; if(!e.ok||!f.ok) continue;
+          const dx=f.x-e.x, dy=f.y-e.y, d=Math.hypot(dx,dy); if(d<2||d>maxD) continue;
+          const c1=(dx*e.ux+dy*e.uy)/d, c2=(-dx*f.ux-dy*f.uy)/d; if(c1<0.75||c2<0.75) continue;
+          paires.push([d*(1+(1-c1)+(1-c2)),e,f,d]); }
+        paires.sort((p,q)=>p[0]-q[0]); const pris=new Set();
+        for(const [,e,f,d] of paires){ if(pris.has(e.i)||pris.has(f.i)) continue; if(geo(e,f)<3*d) continue; if(!raccordPermis(it,M,e,f,ep)) continue;
+          pris.add(e.i); pris.add(f.i); const k=d/3, p1=[e.x+e.ux*k,e.y+e.uy*k], p2=[f.x+f.ux*k,f.y+f.uy*k], N=Math.max(4,Math.ceil(d/4)); let px=e.x,py=e.y;
+          for(let t=1;t<=N;t++){ const u=t/N,v=1-u; const x=v*v*v*e.x+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*f.x, y=v*v*v*e.y+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*f.y;
+            tracerSegment(M,w,h,Math.round(px),Math.round(py),Math.round(x),Math.round(y),rTrait); px=x; py=y; }
+          if(window.DBG) console.log('trou interne relié',Math.round(d),'px'); }
+        break;
+      }
+      // pixels de la trace principale (échantillonnés) : pour un morceau qui rejoint la trace en T
+      const pm=[]; for(let i=0;i<s.length;i+=3) if(lab[i]===main) pm.push(i);
+      let best=null, bc=Infinity;
+      for(const f of extA){
+        for(const e of extM){
+          const dx=f.x-e.x, dy=f.y-e.y, d=Math.hypot(dx,dy); if(d<1||d>maxD) continue;
+          const c1=e.ok?(dx*e.ux+dy*e.uy)/d:0.5, c2=f.ok?(-dx*f.ux-dy*f.uy)/d:0.5;   // 1 = les deux bouts se font face (direction inconnue : neutre)
+          if(c1<0.3||c2<0.3) continue;                    // des bouts qui ne se regardent pas ne vont pas ensemble
+          const cout=d*(1+1.2*(1-c1)+1.2*(1-c2));
+          if(cout<bc&&raccordPermis(it,M,e,f,ep)){bc=cout; best={a:e,b:f,courbe:true};}
+        }
+        for(const i of pm){
+          const x=i%w,y=(i/w)|0, dx=x-f.x, dy=y-f.y, d=Math.hypot(dx,dy); if(d<1||d>maxD) continue;
+          const c2=f.ok?(dx*f.ux+dy*f.uy)/d:0.5; if(d>8*ep||c2<0.3) continue;
+          const cout=d*(1.6+1.2*(1-c2));                  // un peu moins prioritaire qu'un bout à bout
+          if(cout<bc&&raccordPermis(it,M,{x,y},f,ep)){bc=cout; best={a:{x,y,ok:false},b:f,courbe:false};}
+        }
+      }
+      if(!best){
+        // dernier recours : deux gros morceaux restés séparés, dont les bouts les plus proches sont séparés
+        // par un trou nettement masqué (texte, repère…) : on les relie même si leurs directions ne se répondent pas
+        // (la trace tourne juste sous le texte)
+        const gros=ext.filter(e=>lab[e.i]!==main&&aires[lab[e.i]]>=0.15*aires[main]&&e.y>yHaut&&e.y<yBas&&!presDeMarqueur(e.x,e.y,ep));
+        let bd=Infinity;
+        for(const f of gros) for(const e of extM){ if(presDeMarqueur(e.x,e.y,ep)) continue;
+          const d=Math.hypot(f.x-e.x,f.y-e.y); if(d<1||d>0.12*Math.max(w,h)||d>=bd) continue;
+          if(trouMasque(it,M,e.x,e.y,f.x,f.y,ep)<0.5) continue;
+          bd=d; best={a:{x:e.x,y:e.y,ok:false},b:{x:f.x,y:f.y,ok:false},courbe:false}; }
+        if(!best) break;
+        if(window.DBG) console.log('trou masqué relié (virage caché)',Math.round(bd),'px');
+      }
+      const {a:A,b:B}=best, d=Math.hypot(B.x-A.x,B.y-A.y);
+      if(best.courbe&&A.ok&&B.ok){
+        const k=d/3, p1=[A.x+A.ux*k,A.y+A.uy*k], p2=[B.x+B.ux*k,B.y+B.uy*k], N=Math.max(4,Math.ceil(d/4));
+        let px=A.x,py=A.y;
+        for(let t=1;t<=N;t++){ const u=t/N, v=1-u;
+          const x=v*v*v*A.x+3*v*v*u*p1[0]+3*v*u*u*p2[0]+u*u*u*B.x, y=v*v*v*A.y+3*v*v*u*p1[1]+3*v*u*u*p2[1]+u*u*u*B.y;
+          tracerSegment(M,w,h,Math.round(px),Math.round(py),Math.round(x),Math.round(y),rTrait); px=x; py=y; }
+      } else tracerSegment(M,w,h,B.x,B.y,A.x,A.y,rTrait);
+      if(window.DBG) console.log('trou relié',Math.round(d),'px');
     }
   }
 
@@ -658,6 +1105,12 @@ function extraireTraceV2(it,o){
   if(!nc) return null;
   let amax=0; for(let k=1;k<=nc;k++) if(aires[k]>amax) amax=aires[k];
   const seuil=amax*o.isole/100, F=new Uint8Array(n);
+  // étendue de chaque morceau : un texte ou une icône restée seule est petite face à la trace principale
+  { const bb=new Map(); for(let i=0;i<n;i++){const l=lab[i]; if(!l) continue; const x=i%w,y=(i/w)|0; let r=bb.get(l); if(!r){r=[x,y,x,y];bb.set(l,r);}
+      if(x<r[0])r[0]=x; if(y<r[1])r[1]=y; if(x>r[2])r[2]=x; if(y>r[3])r[3]=y;}
+    let kmax=1; for(let k=1;k<=nc;k++) if(aires[k]>aires[kmax]) kmax=k;
+    const dg=r=>Math.hypot(r[2]-r[0],r[3]-r[1]), dmax=dg(bb.get(kmax));
+    for(const [l,r] of bb) if(dg(r)<0.2*dmax) aires[l]=0; }
   if(window.DBG) console.log('ep',ep.toFixed(1),'comps',[...aires].slice(1).sort((a,b)=>b-a).slice(0,12).join(','));
   for(let i=0;i<n;i++) if(lab[i]&&aires[lab[i]]>=seuil) F[i]=1;
   return F;
@@ -793,6 +1246,44 @@ function infosEntr(sport){
   ];
 }
 const INFOS_ENT={course:infosEntr('course'),velo:infosEntr('velo'),natation:infosEntr('natation')};
+
+/* ---------- module Récap du mois ---------- */
+const CHIFFRES=[['run','Run','km'],['bike','Bike','km'],['swim','Swim','km'],['heures','Hours','h'],['seances','Sessions',''],['courses','Races',''],['dplus','Elevation','m']];
+const numC=v=>{const n=parseFloat(String(v??'').replace(',','.'));return n>0?n:0;};
+function chiffresMois(st){ const c=st.chiffres||{}; return CHIFFRES.filter(([k])=>numC(c[k])&&(k!=='courses'||st.annee)).map(([k,l,u])=>{const v=numC(c[k]);
+  const t=k==='dplus'||k==='seances'||k==='courses'||v>=1000?nfmt(Math.round(v)):String(+v.toFixed(1)); return [l,u?`${t} ${u}`:t];}); }
+let INFOS_OBJ_BASE=null;
+const INFOS_MOIS=(()=>{
+  const get=k=>JSON.parse(JSON.stringify(INFOS_TRI.find(i=>i.k===k),(kk,v)=>typeof v==='function'?undefined:v));
+  const res=get('ressenti'); res.titre='How it went'; res.fields=[{k:'titre',l:'Titre',ph:'How it went'},{k:'texte',l:'Ton bilan du mois',area:true,ph:'A big training block, tired legs but…'}];
+  const ane=get('anecdote'); ane.titre='Best moment'; ane.nom='Meilleur moment'; ane.fields=[{k:'titre',l:'Titre',ph:'Best moment'},{k:'texte',l:'Ton meilleur moment du mois',area:true,ph:'That sunrise ride on…'}];
+  const q=get('question'); q.fields[1].ph='How was your month?';
+  const obj={k:'objectifs',nom:'Objectifs du mois',type:'liste',hint:'Jusqu\'à 4 objectifs. La barre se remplit avec le pourcentage atteint.',fields:[]};
+  for(let i=1;i<=4;i++) obj.fields.push(
+    {k:'o'+i,l:`Objectif ${i}`,ph:['Run 200 km','3 swims a week','1 long ride a week','Strength 2x / week'][i-1]},
+    {k:'v'+i,l:`Objectif ${i} : visé`,ph:['200','12','4','8'][i-1],num:true,si:f=>!!(f['o'+i]||'').trim()},
+    {k:'r'+i,l:`Objectif ${i} : réalisé`,ph:['212','9','4','6'][i-1],num:true,si:f=>!!(f['o'+i]||'').trim()});
+  INFOS_OBJ_BASE={get,res,ane,q};
+  return [
+    get('photo'),
+    {k:'sport',nom:'Un sport en détail',type:'liste',hint:'La distance vient des chiffres de la première slide.',fields:[
+      {k:'sport',l:'Sport',select:[['run','Course'],['bike','Vélo'],['swim','Natation']],rerender:true},
+      {k:'heures',l:'Heures',ph:'22',num:true},{k:'seances',l:'Séances',ph:'14',num:true},
+      {k:'dplus',l:'Dénivelé (m)',ph:'1800',num:true,si:f=>(f.sport||'run')!=='swim'},
+      {k:'longue',l:'Plus longue sortie (km)',ph:'32',num:true}]},
+    ane,res,
+    {k:'spot',nom:'Lieu',type:'petite',fields:[{k:'spot',l:'Lieu',ph:'Cannes'}]},
+    q];
+})();
+const INFOS_OBJ=(()=>{
+  const {get,q}=INFOS_OBJ_BASE;
+  const res=JSON.parse(JSON.stringify(INFOS_OBJ_BASE.res)); res.titre='How it went'; res.fields=[{k:'titre',l:'Titre',ph:'How it went'},{k:'texte',l:'Ce qui a marché ou pas',area:true,ph:'Running went better than planned, swimming was harder to fit in…'}];
+  const ane=JSON.parse(JSON.stringify(INFOS_OBJ_BASE.ane)); ane.nom='Fierté du mois'; ane.titre='Proudest moment'; ane.fields=[{k:'titre',l:'Titre',ph:'Proudest moment'},{k:'texte',l:'Ce dont tu es la plus fière',area:true,ph:'Hitting 200 km for the first time…'}];
+  const q2=JSON.parse(JSON.stringify(q)); q2.fields[1].ph='Did you hit your goals this month?';
+  return [get('photo'),
+    {k:'prochain',nom:'Objectifs du mois prochain',type:'texte',titre:'Next month',fields:[{k:'titre',l:'Titre',ph:'Next month'},{k:'texte',l:'Tes objectifs pour le mois prochain',area:true,ph:'Build up to 250 km of running and…'}]},
+    res, ane, q2];
+})();
 let INFOS=INFOS_TRI;
 let INFO=Object.fromEntries(INFOS.map(i=>[i.k,i]));
 
@@ -803,14 +1294,16 @@ const MODCFG={
   marathon:{cle:'state:marathon', traces:[['run','Ton parcours','Run']], titrePh:'Paris Marathon',
     sous:['Race recap','Personal Best','My Marathon Journey'], hintTraces:'Ajoute la capture d\'écran de ton parcours (Strava ou Garmin). La trace est détectée automatiquement, quelle que soit sa couleur.'},
 };
+MODCFG.mois={cle:'state:mois', traces:[], titrePh:'December Recap', sous:['Recap in numbers'], sousFixe:'Recap in numbers', slide2:'chiffres', hintTraces:''};
+MODCFG.objectifs={cle:'state:objectifs', traces:[], titrePh:'December Goals', sous:['Goal check'], sousFixe:'Goal check', slide2:'objectifs', hintTraces:''};
 for(const [k,sp] of Object.entries(SPORTS)) MODCFG[k]={cle:'state:'+k, traces:[[sp.trace,'Ton parcours',sp.nomTrace]], titrePh:sp.titrePh, sous:sp.sous, entr:true,
-  hintTraces:k==='natation'?'Facultatif : capture Strava ou Garmin. En piscine il n\'y a pas de trace, la couverture s\'en passe très bien.':'Facultatif : ajoute la capture d\'écran de ton parcours (Strava ou Garmin), la trace est détectée automatiquement.'};
-function setModule(k){ INFOS=k==='marathon'?INFOS_MAR:ENTR(k)?INFOS_ENT[k]:INFOS_TRI; INFO=Object.fromEntries(INFOS.map(i=>[i.k,i])); }
+  hintTraces:'Ajoute la capture d\'écran de ton parcours (Garmin ou Strava), la trace est détectée automatiquement. Pas de trace ? Coche la case.'};
+function setModule(k){ INFOS=k==='marathon'?INFOS_MAR:k==='mois'?INFOS_MOIS:k==='objectifs'?INFOS_OBJ:ENTR(k)?INFOS_ENT[k]:INFOS_TRI; INFO=Object.fromEntries(INFOS.map(i=>[i.k,i])); }
 
 /* =====================================================================
    ÉTAT + BROUILLON (IndexedDB)
    ===================================================================== */
-const vide=(module='ironman')=>({module,step:0,traces:Object.fromEntries(MODCFG[module].traces.map(t=>[t[0],null])),titre:'',hh:'',mm:'',ss:'',dist:'',sous:MODCFG[module].sous[0],sousLibre:'',
+const vide=(module='ironman')=>({module,step:0,traces:Object.fromEntries(MODCFG[module].traces.map(t=>[t[0],null])),titre:'',hh:'',mm:'',ss:'',dist:'',chiffres:{},objectifs:{},annee:false,sous:MODCFG[module].sous[0],sousLibre:'',
   fond:null,slides:[],finale:true,cur:0});
 let S=vide();
 const STATES={};
@@ -959,6 +1452,7 @@ function layoutTitre(g,txt){
 }
 const SOUS={x:92.2,y:868.9,size:72,maxW:900};
 function couverture(g,st,{sansPhoto}={}){
+  if(estAnnee(st)) return couvertureAnnee(g,st);
   g.save(); g.fillStyle=C.nuit; g.fillRect(0,0,W,H);
   if(st.fond&&!sansPhoto){
     // photo floutée (≈6 px) et assombrie (≈14 % de luminosité), comme dans le modèle
@@ -972,13 +1466,13 @@ function couverture(g,st,{sansPhoto}={}){
   const dispo=cfg.traces.map(t=>t[0]).filter(k=>st.traces[k]);
   const noms=Object.fromEntries(cfg.traces.map(t=>[t[0],t[2]]));
   if(cfg.traces.length===1){
-    // une seule trace : plus grande, centrée sur la slide
-    const k=cfg.traces[0][0];
-    if(dispo.length){ g.font=F.b600(24); g.fillStyle=C.titre; g.textAlign='center';
+    // une seule trace : même taille et même place que la première trace du triathlon (à gauche)
+    const k=cfg.traces[0][0], cx=174.5;
+    if(dispo.length&&!st.sansTrace){ g.font=F.b600(24); g.fillStyle=C.titre; g.textAlign='center';
       const sp=SPORTS[st.module], D=sp&&parseFloat(String(st.dist||'').replace(',','.'));
       const lab=D>0?(sp.unite==='m'?`${noms[k]} · ${nfmt(Math.round(D))} m`:`${noms[k]} · ${kmEn(D)} km`):noms[k];
-      g.fillText(lab,W/2,149.3);
-      dessinerTrace(g,st.traces[k],W/2-170,162,340,228,4); }
+      g.fillText(lab,cx,149.3);
+      dessinerTrace(g,st.traces[k],cx-95,162,190,228,4); }
   } else {
     const centresModele={swim:174.5,bike:381.5,run:620};
     let centres;
@@ -997,10 +1491,12 @@ function couverture(g,st,{sansPhoto}={}){
     const b1=TITRE.capTop+ANTON_CAP*t.s;
     t.lines.forEach((l,i)=>g.fillText(l,TITRE.x,b1+i*t.s*TITRE.lh)); g.globalAlpha=1; }
   // sous-titre doré
-  const sous=st.sous==='__libre'?(st.sousLibre||''):st.sous;
+  const sousF=MODCFG[st.module||'ironman'].sousFixe, sous=sousF||(st.sous==='__libre'?(st.sousLibre||''):st.sous);
   g.font=F.b600(SOUS.size); g.fillStyle=C.or; g.fillText(sous,SOUS.x,SOUS.y);
   // chrono : chiffres 125,5 px blancs, unités 73 px grises, collés comme dans le modèle
   const hh=st.hh===''?'10':String(parseInt(st.hh)||0), mm=st.mm===''?'01':String(parseInt(st.mm)||0).padStart(2,'0'), ss=st.ss===''?'23':String(parseInt(st.ss)||0).padStart(2,'0');
+  if(MODCFG[st.module||'ironman'].slide2){ /* récap du mois : pas de chrono, les chiffres sont sur la slide suivante */ }
+  else {
   let parts=[[hh,1],['h',0,'#A6A6A6'],[mm,1],['min',0,'#B3B3B3'],[ss,1],['s',0,'#B3B3B3']];
   // séance de moins d'une heure : on n'affiche pas « 0h »
   if(ENTR(st.module)&&!(parseInt(st.hh)>0)&&(st.mm!==''||st.ss!=='')) parts=[[String(parseInt(st.mm)||0),1],['min',0,'#B3B3B3'],[ss,1],['s',0,'#B3B3B3']];
@@ -1008,6 +1504,7 @@ function couverture(g,st,{sansPhoto}={}){
   if(st.hh===''&&st.mm===''&&st.ss==='') g.globalAlpha=0.35;
   for(const [txt,big,col] of parts){ g.font=F.b500(big?125.5:73); g.fillStyle=big?'#fff':col; g.fillText(txt,x,y); x+=g.measureText(txt).width; }
   g.globalAlpha=1;
+  }
   // bouton doré « Swipe for more »
   g.fillStyle=C.or; g.beginPath();
   g.ellipse(667.7,1112.3,42.3,37.1,0,0,Math.PI*2); g.ellipse(916.6,1112.3,42.9,37.1,0,0,Math.PI*2); g.fill();
@@ -1092,7 +1589,24 @@ function contenuStats(sl){
   if(parseInt(f.cal)) rows.push(['Calories',nfmt(parseInt(f.cal)),'kcal']);
   return {label:'Session', rows:rows.slice(0,5)};
 }
+function contenuSport(sl){
+  const f=sl.f||{}, sp=f.sport||'run', c=S.chiffres||{}, rows=[], nom={run:'Run',bike:'Bike',swim:'Swim'}[sp];
+  if(numC(c[sp])) rows.push(['Distance',`${+numC(c[sp]).toFixed(1)} km`,'']);
+  if(numC(f.heures)) rows.push(['Time',`${+numC(f.heures).toFixed(1)} h`,'']);
+  if(numC(f.seances)) rows.push(['Sessions',String(Math.round(numC(f.seances))),'']);
+  if(sp!=='swim'&&numC(f.dplus)) rows.push(['Elevation',`${nfmt(Math.round(numC(f.dplus)))} m`,'']);
+  if(numC(f.longue)) rows.push(['Longest',`${+numC(f.longue).toFixed(1)} km`,'']);
+  return {label:nom, rows:rows.slice(0,5)};
+}
+function contenuObjectifs(sl){
+  const f=sl.f||{}, rows=[];
+  for(let i=1;i<=4;i++){ const o=(f['o'+i]||'').trim(); if(!o) continue; const v=numC(f['v'+i]), r=numC(f['r'+i]);
+    rows.push([o, v?Math.round(100*r/v)+'%':'', v?`${+r.toFixed(1)} / ${+v.toFixed(1)}`:'', v?Math.min(1,r/v):0]); }
+  return {label:'Monthly goals', rows, barres:true};
+}
 function contenuListe(sl){
+  if(sl.info==='sport') return contenuSport(sl);
+  if(sl.info==='objectifs') return contenuObjectifs(sl);
   if(sl.info==='stats') return contenuStats(sl);
   if(sl.info==='passages') return contenuPassages(sl);
   const f=sl.f||{}, km=v=>{const n=parseFloat(String(v??'').replace(',','.'));return n>0?n:0;};
@@ -1107,7 +1621,8 @@ function contenuListe(sl){
   return {label:'Race splits', rows};
 }
 const LISTE={label:64, rowH:104, val:80, lab:44, sub:30, colX:440};
-function hauteurListe(c){ return BARLOW_CAP*LISTE.label+34+Math.max(1,c.rows.length)*LISTE.rowH-24; }
+const BARRE={rowH:150, x:110, w:860};
+function hauteurListe(c){ return BARLOW_CAP*LISTE.label+34+Math.max(1,c.rows.length)*(c.barres?BARRE.rowH:LISTE.rowH)-24; }
 
 // Ombre derrière les textes : un halo large et doux (comme dans le modèle) + une ombre serrée pour la lisibilité
 function ombre(g,dessiner,{large=true}={}){
@@ -1161,7 +1676,19 @@ function slidePhoto(g,sl,estDerniere){
         let y=blockTop+BARLOW_CAP*LISTE.label;
         g.font=F.b500(LISTE.label); g.fillStyle=col(C.or); g.fillText(c.label,W/2,y);
         y+=34;
-        for(const [lab,val,sub] of c.rows){
+        if(c.barres){
+          for(const [lab,pct,sub,frac] of c.rows){
+            const base=y+ANTON_CAP*70;
+            g.textAlign='left'; g.font=F.b500(46); g.fillStyle=col('#fff'); g.fillText(lab,BARRE.x,base);
+            g.textAlign='right'; g.font=F.anton(70); g.fillStyle=col(C.or); g.fillText(pct,BARRE.x+BARRE.w,base);
+            const by=base+24, bh=16;
+            g.fillStyle=ombre?'#000':'rgba(255,255,255,0.28)'; g.fillRect(BARRE.x,by,BARRE.w,bh);
+            if(!ombre&&frac>0){ g.fillStyle=C.or; g.fillRect(BARRE.x,by,BARRE.w*frac,bh); }
+            if(sub){ g.textAlign='left'; g.font=F.b500(34); g.fillStyle=col('rgba(255,255,255,0.85)'); g.fillText(sub,BARRE.x,by+bh+40); }
+            y+=BARRE.rowH;
+          }
+        }
+        else for(const [lab,val,sub] of c.rows){
           const base=y+ANTON_CAP*LISTE.val;
           g.textAlign='right'; g.font=F.b500(LISTE.lab); g.fillStyle=col(C.or); g.fillText(lab,LISTE.colX,base);
           g.textAlign='left'; g.font=F.anton(LISTE.val); g.fillStyle=col('#fff'); g.fillText(val,LISTE.colX+28,base);
@@ -1236,6 +1763,107 @@ function slideTexte(g,sl,estDerniere){
 }
 
 // --- dernière slide : like & follow, sur le fond de la charte ---
+// Récap de l'année : fond doré, année en filigrane, textes bleu nuit
+const estAnnee=st=>!!(st.annee&&MODCFG[st.module||'ironman'].slide2==='chiffres');
+const anneeDe=st=>{const m=String(st.titre||'').match(/(19|20)\d\d/); return m?m[0]:String(new Date().getFullYear());};
+function fondAnnee(g,st){
+  g.fillStyle=C.or; g.fillRect(0,0,W,H);
+  const an=anneeDe(st); g.save(); g.font=F.anton(560); g.fillStyle='rgba(9,22,32,0.075)'; g.textAlign='right';
+  g.fillText(an.slice(0,2),W+40,600); g.fillText(an.slice(2),W+40,600+500); g.restore();
+}
+function bandeauAnnee(g){
+  g.fillStyle=C.nuit; g.fill(BANDEAU);
+  g.save(); g.beginPath(); g.rect(0,1297,W,80); g.clip(); g.font=F.anton(29.64); g.fillStyle=C.or;
+  for(let k=0;k<7;k++) g.fillText('EMILIE MULLIER',-40.85+180.13*k,1297+35.9); g.restore();
+}
+function couvertureAnnee(g,st){
+  g.save(); fondAnnee(g,st);
+  const t=layoutTitre(g,st.titre||(anneeDe(st)+' Recap'));
+  if(t){ g.font=F.anton(t.s); g.fillStyle=C.nuit; if(!st.titre) g.globalAlpha=0.35;
+    const b1=TITRE.capTop+ANTON_CAP*t.s; t.lines.forEach((l,i)=>g.fillText(l,TITRE.x,b1+i*t.s*TITRE.lh)); g.globalAlpha=1; }
+  g.font=F.b600(SOUS.size); g.fillStyle=C.nuit; g.fillText('Recap in numbers',SOUS.x,SOUS.y);
+  // bouton « Swipe for more » inversé : bleu nuit, texte doré
+  g.fillStyle=C.nuit; g.beginPath();
+  g.ellipse(667.7,1112.3,42.3,37.1,0,0,Math.PI*2); g.ellipse(916.6,1112.3,42.9,37.1,0,0,Math.PI*2); g.fill();
+  g.fillRect(667.7,1075.2,248.9,74.2);
+  let fs=46; g.font=F.anton(fs); while(g.measureText('SWIPE FOR MORE').width>238&&fs>30){fs--; g.font=F.anton(fs);}
+  g.fillStyle=C.or; g.fillText('SWIPE FOR MORE',650,1112.3+fs*ANTON_CAP/2);
+  if(IMG.arrowGold) g.drawImage(IMG.arrowGold,925,1088,33,59);
+  bandeauAnnee(g); g.restore();
+}
+function chiffresAnnee(g,st,estDerniere){
+  g.save(); fondAnnee(g,st);
+  const ch=chiffresMois(st), n=ch.length, X=90, R=W-90;
+  g.font=F.b600(66); g.fillStyle=C.nuit; g.fillText(`${anneeDe(st)} in numbers`,X,215);
+  const top=290, bas=estDerniere?1230:1075, rowH=Math.min(170,(bas-top)/Math.max(1,n)), vs=Math.min(140,rowH*0.74);
+  ch.forEach(([l,v],i)=>{
+    const base=top+i*rowH+ANTON_CAP*vs;
+    g.textAlign='left'; g.font=F.b600(Math.min(62,vs*0.56)); g.fillStyle=C.nuit; g.fillText(l,X,base);
+    g.textAlign='right'; g.font=F.anton(vs); g.fillText(v,R,base);
+    if(i<n-1){ g.fillStyle='rgba(9,22,32,0.28)'; g.fillRect(X,base+(rowH-ANTON_CAP*vs)/2,R-X,3); }
+  });
+  if(!n){ g.textAlign='center'; g.font=F.b500(40); g.fillStyle='rgba(9,22,32,.5)'; g.fillText('Ajoute tes chiffres sur la première slide',W/2,640); }
+  g.textAlign='left';
+  bandeauAnnee(g);
+  if(!estDerniere&&IMG.arrowDark) g.drawImage(IMG.arrowDark,956,1087);
+  g.restore();
+}
+// 2ᵉ slide du récap du mois : les chiffres, sur la photo de couverture floutée
+function slideChiffres(g,st,estDerniere){
+  if(estAnnee(st)) return chiffresAnnee(g,st,estDerniere);
+  g.save(); g.fillStyle=C.nuit; g.fillRect(0,0,W,H);
+  if(st.fond){ const lum=1-Math.min(92,Math.max(50,st.fond.sombre??86))/100;
+    drawPhoto(g,st.fond.id,-30,-30,W+60,H+60,st.fond.ox,st.fond.oy,1.03,`blur(6px) brightness(${lum.toFixed(2)})`); }
+  else { g.fillStyle='#0f2230'; g.fillRect(0,0,W,H); }
+  const ch=chiffresMois(st), n=ch.length, cols=n<=3?1:2, rows=Math.ceil(n/cols);
+  const titre=(st.titre||MODCFG.mois.titrePh).replace(/\s*recap$/i,'').trim()||'This month';
+  const vs=cols===1?150:124, cellH=cols===1?250:225, blocH=64*BARLOW_CAP+90+rows*cellH-60, top=Math.max(170,(BANDEAU_TOP-blocH)/2+64*BARLOW_CAP+30);
+  g.textAlign='center';
+  g.font=F.b500(64); g.fillStyle=C.or; g.fillText(`${titre} in numbers`,W/2,top);
+  ch.forEach(([l,v],i)=>{
+    const c=i%cols, r=(i/cols)|0, seul=cols===2&&i===n-1&&n%2, cx=cols===1||seul?W/2:(c===0?W*0.29:W*0.71), y0=top+90+r*cellH;
+    g.font=F.b500(46); g.fillStyle=C.or; g.fillText(l,cx,y0+46*BARLOW_CAP);
+    g.font=F.anton(vs); g.fillStyle='#fff'; let w=g.measureText(v).width, s2=vs; const mw=cols===1?900:440;
+    if(w>mw){ s2=vs*mw/w; g.font=F.anton(s2); }
+    g.fillText(v,cx,y0+46*BARLOW_CAP+24+ANTON_CAP*s2);
+  });
+  if(!n){ g.font=F.b500(40); g.fillStyle='rgba(255,255,255,.5)'; g.fillText('Ajoute tes chiffres sur la première slide',W/2,640); }
+  g.textAlign='left';
+  bandeau(g,false);
+  if(!estDerniere) fleche(g,952,1083);
+  g.restore();
+}
+function lignesObjectifs(o){ const rows=[];
+  for(let i=1;i<=4;i++){ const l=(o['o'+i]||'').trim(); if(!l) continue; const v=numC(o['v'+i]), r=numC(o['r'+i]);
+    rows.push([l, v?Math.round(100*r/v)+'%':'', v?`${+r.toFixed(1)} / ${+v.toFixed(1)}`:'', v?Math.min(1,r/v):0]); }
+  return rows; }
+function slideObjectifsAuto(g,st,estDerniere){
+  g.save(); g.fillStyle=C.nuit; g.fillRect(0,0,W,H);
+  if(st.fond){ const lum=1-Math.min(92,Math.max(50,st.fond.sombre??86))/100;
+    drawPhoto(g,st.fond.id,-30,-30,W+60,H+60,st.fond.ox,st.fond.oy,1.03,`blur(6px) brightness(${lum.toFixed(2)})`); }
+  else { g.fillStyle='#0f2230'; g.fillRect(0,0,W,H); }
+  const rows=lignesObjectifs(st.objectifs||{}), X=100, L=880, rowH=200;
+  const titre=(st.titre||MODCFG.objectifs.titrePh).replace(/\s*goals?$/i,'').trim()||'This month';
+  const blocH=64*BARLOW_CAP+70+Math.max(1,rows.length)*rowH-60, top=Math.max(170,(BANDEAU_TOP-blocH)/2+64*BARLOW_CAP+20);
+  g.textAlign='center'; g.font=F.b500(64); g.fillStyle=C.or; g.fillText(`${titre} goals`,W/2,top);
+  let y=top+70;
+  for(const [lab,pct,sub,frac] of rows){
+    const base=y+ANTON_CAP*96;
+    g.textAlign='left'; g.font=F.b500(52); g.fillStyle='#fff';
+    let fs=52; while(g.measureText(lab).width>L-260&&fs>36){fs-=2; g.font=F.b500(fs);} g.fillText(lab,X,base);
+    g.textAlign='right'; g.font=F.anton(96); g.fillStyle=frac>=1?C.or:'#fff'; g.fillText(pct,X+L,base);
+    const by=base+30, bh=22;
+    g.fillStyle='rgba(255,255,255,0.22)'; g.fillRect(X,by,L,bh);
+    if(frac>0){ g.fillStyle=C.or; g.fillRect(X,by,L*frac,bh); }
+    if(sub){ g.textAlign='left'; g.font=F.b500(38); g.fillStyle='rgba(255,255,255,0.8)'; g.fillText(sub,X,by+bh+48); }
+    y+=rowH;
+  }
+  if(!rows.length){ g.textAlign='center'; g.font=F.b500(40); g.fillStyle='rgba(255,255,255,.5)'; g.fillText('Ajoute tes objectifs sur la première slide',W/2,640); }
+  g.textAlign='left';
+  bandeau(g,false);
+  if(!estDerniere) fleche(g,952,1083);
+  g.restore();
+}
 function slideFinale(g){
   g.fillStyle=C.nuit; g.fillRect(0,0,W,H);
   const dessiner=(o,om)=>{
@@ -1281,15 +1909,16 @@ const MODULES=[
   {k:'course', nom:'Course', d:'Une sortie running tranquille : trace, durée, allure.', actif:true, entr:true},
   {k:'velo', nom:'Vélo', d:'Une sortie vélo : trace, durée, vitesse, pause café.', actif:true, entr:true},
   {k:'natation', nom:'Natation', d:'Une séance en piscine ou en eau libre.', actif:true, entr:true},
-  {k:'mois', nom:'Récap du mois', d:'Kilomètres, heures, compétitions et voyages du mois.', actif:false},
+  {k:'mois', nom:'Récap chiffré du mois', d:'Km, heures, séances et dénivelé du mois, puis un sport en détail.', actif:true},
+  {k:'objectifs', nom:'Objectifs du mois', d:'Objectifs atteints ou non, avec une barre de progression chacun.', actif:true},
   {k:'recos', nom:'Recommandations', d:'Gear & Fuel : matériel, nutrition et conseils.', actif:false},
 ];
 function accueil(){
   document.body.classList.add('accueil'); $('title').textContent='Posts Émilie';
-  const root=$('mods'); root.innerHTML='';
-  const groupes=[['Compétitions',m=>['ironman','marathon'].includes(m.k)],['Entraînements',m=>m.entr],['Autres posts',m=>!m.actif]];
+  const root=$('mods'); root.innerHTML=''; let rang=0;
+  const groupes=[['Compétitions',m=>['ironman','marathon'].includes(m.k)],['Entraînements',m=>m.entr],['Autres posts',m=>['mois','objectifs','recos'].includes(m.k)]];
   for(const [titre,filtre] of groupes){
-  const h=document.createElement('h2'); h.textContent=titre; root.appendChild(h);
+  const h=document.createElement('h2'); h.textContent=titre; h.style.setProperty('--i',rang); root.appendChild(h);
   const box=document.createElement('div'); box.className='mods'; root.appendChild(box);
   const liste=MODULES.filter(filtre);
   if(liste.length%2) box.classList.add('impair');
@@ -1299,10 +1928,18 @@ function accueil(){
     const tag=m.actif?(brouillon?'<span class="tag">Brouillon en cours</span>':''):'<span class="tag">Bientôt</span>';
     b.innerHTML=`<span class="bar2"></span>${tag}<span class="t">${m.nom}</span><span class="d">${m.d}</span>`;
     if(m.actif) b.onclick=()=>ouvrirModule(m.k); else b.onclick=()=>toast('Ce module arrive bientôt.');
-    box.appendChild(b);
+    b.style.setProperty('--i',++rang); box.appendChild(b);
   }}
+  const nb=Object.keys(MODCFG).filter(m=>{const st=STATES[m]; return st&&(st.titre||st.fond||st.slides.length||Object.values(st.traces).some(Boolean));}).length;
+  const ts=$('toutSuppr'); ts.style.display=nb?'block':'none'; ts.style.setProperty('--i',rang+1);
+  ts.textContent=nb>1?`Supprimer les ${nb} brouillons`:'Supprimer le brouillon en cours';
   window.scrollTo(0,0);
 }
+$('toutSuppr').onclick=()=>confirmer('Supprimer tous les brouillons ?','Tous les posts en cours, avec leurs photos et leurs traces, seront effacés. Cette action est définitive.','Tout supprimer',async()=>{
+  clearTimeout(saveT); await clearAll(); for(const k in BMP) delete BMP[k];
+  for(const m of Object.keys(MODCFG)) STATES[m]=vide(m);
+  S=STATES[S.module||'ironman']; setModule(S.module||'ironman'); remplir(); accueil(); toast('Tous les brouillons ont été supprimés.');
+});
 async function ouvrirModule(k){
   if((S.module||'ironman')!==k){
     clearTimeout(saveT); await put(MODCFG[S.module||'ironman'].cle,JSON.stringify(S)); STATES[S.module||'ironman']=S;
@@ -1313,8 +1950,10 @@ async function ouvrirModule(k){
   document.body.classList.remove('accueil'); go(S.step||0);
 }
 function go(n){
-  S.step=Math.max(0,Math.min(3,n)); save();
-  screens.forEach((s,i)=>s.classList.toggle('on',i===S.step));
+  if(estAnnee(S)&&n===1) n=S.step<1?2:0;   // récap de l'année : pas de photo de fond
+  const avant=S.step; S.step=Math.max(0,Math.min(3,n)); save();
+  screens.forEach((s,i)=>{ s.classList.toggle('on',i===S.step); s.classList.remove('avance','recule'); });
+  if(avant!==S.step){ const sc=screens[S.step]; void sc.offsetWidth; sc.classList.add(S.step>avant?'avance':'recule'); }
   document.querySelectorAll('.steps i').forEach((d,i)=>d.classList.toggle('on',i<=S.step));
   $('title').textContent=screens[S.step].dataset.title;
   $('back').disabled=false;
@@ -1322,6 +1961,7 @@ function go(n){
   if(S.step===3) construireCarrousel();
   footer(); pv(); window.scrollTo(0,0);
 }
+let dernierEtat=null;
 function footer(){
   const f=$('footIn'); f.innerHTML='';
   const b=document.createElement('button'); b.className='btn';
@@ -1333,19 +1973,25 @@ function footer(){
     const d=document.createElement('button'); d.className='btn sec2'; d.textContent='Télécharger'; d.onclick=telecharger; d.style.flex='0 0 38%';
     f.appendChild(d); }
   f.appendChild(b);
+  // le bouton principal s'anime une fois quand l'étape devient prête (on peut passer à la suite)
+  const etat=S.step+':'+!b.disabled;
+  if(dernierEtat&&dernierEtat===S.step+':false'&&!b.disabled) b.classList.add('prete');
+  dernierEtat=etat;
 }
 function valide0(){
-  if(!S.titre.trim()) return {ok:false,msg:ENTR(S.module)?'Indique le nom de la séance':'Indique le nom de la course'};
+  if(!S.titre.trim()) return {ok:false,msg:MODCFG[S.module||'ironman'].slide2?'Indique le titre':ENTR(S.module)?'Indique le nom de la séance':'Indique le nom de la course'};
+  if(MODCFG[S.module||'ironman'].slide2) return {ok:true};
+  if(ENTR(S.module)&&!S.sansTrace&&!Object.values(S.traces).some(Boolean)) return {ok:false,msg:'Ajoute ta trace, ou coche « Pas de trace »'};
   if(S.hh===''&&S.mm===''&&S.ss==='') return {ok:false,msg:ENTR(S.module)?'Indique la durée':'Indique ton chrono'};
   return {ok:true};
 }
 
 /* ---------- écran 1 ---------- */
-let traceCible=null;
+let traceCible=null, traceNeuve=null;
 function cartesTraces(){
   const box=$('traces'); box.innerHTML='';
   for(const [k,nom] of MODCFG[S.module||'ironman'].traces.map(t=>[t[0],t[1]])){
-    const d=document.createElement('div'); d.className='tcard'+(S.traces[k]?' ok':'');
+    const d=document.createElement('div'); d.className='tcard'+(S.traces[k]?' ok':'')+(k===traceNeuve?' neuf':'');
     if(S.traces[k]){
       const c=document.createElement('canvas'); c.width=c.height=200; const g=c.getContext('2d');
       dessinerTrace(g,S.traces[k],15,15,170,170,4);
@@ -1353,7 +1999,15 @@ function cartesTraces(){
       const x=document.createElement('button'); x.className='x'; x.textContent='×'; x.setAttribute('aria-label','Retirer la trace');
       x.onclick=e=>{e.stopPropagation(); S.traces[k]=null; save(); cartesTraces(); pv();};
       d.appendChild(x);
-    } else d.innerHTML=`<b>${nom}</b><span>Ajouter la capture</span>`;
+      const ed=document.createElement('button'); ed.className='edit'; ed.textContent='✏️ Retoucher';
+      ed.onclick=e=>{e.stopPropagation(); ouvrirEditeur(k);};
+      d.appendChild(ed);
+    } else {
+      d.innerHTML=`<b>${nom}</b><span>Ajouter la capture</span>`;
+      const ds=document.createElement('button'); ds.className='dess'; ds.textContent='ou la dessiner';
+      ds.onclick=e=>{e.stopPropagation(); ouvrirEditeur(k);};
+      d.appendChild(ds);
+    }
     d.onclick=()=>{traceCible=k; $('fTrace').click();};
     box.appendChild(d);
   }
@@ -1364,17 +2018,126 @@ $('fTrace').onchange=async e=>{
   await new Promise(r=>setTimeout(r,30));
   try{
     const c=await decoder(file,2000), w=c.width, h=c.height, g=c.getContext('2d');
+    // la capture est gardée (réduite) pour pouvoir retoucher la trace par-dessus plus tard
+    let cap=null; try{ const blob=await toBlobAny(c,'image/jpeg',0.8); if(blob){ cap=uid(); await put('photo:'+cap,blob); BMP[cap]=c; } }catch(e){}
     const it={w,h,data:g.getImageData(0,0,w,h).data};
     const m=detecterTrace(it);
-    if(!m) throw new Error('vide');
-    epaisseurElagage=it.epaisseurDetectee||6;
-    const sq=squelette(m,w,h);
-    const pts=[]; for(let y=0;y<sq.H;y++)for(let x=0;x<sq.W;x++) if(sq.s[y*sq.W+x]) pts.push(x,y);
-    if(pts.length<20) throw new Error('vide');
-    S.traces[traceCible]={pts,W:sq.W,H:sq.H}; save(); cartesTraces(); pv();
+    let pts=[], sq=null;
+    if(m){ epaisseurElagage=it.epaisseurDetectee||6; sq=squelette(m,w,h);
+      for(let y=0;y<sq.H;y++)for(let x=0;x<sq.W;x++) if(sq.s[y*sq.W+x]) pts.push(x,y); }
+    if(pts.length<20){
+      busy(false);
+      if(cap){ S.traces[traceCible]=null; toast('Aucune trace trouvée : dessine-la sur la capture.'); ouvrirEditeur(traceCible,{pts:[],W:w,H:h,ox:0,oy:0,cw:w,ch:h,cap}); return; }
+      throw new Error('vide');
+    }
+    S.traces[traceCible]={pts,W:sq.W,H:sq.H,ox:sq.ox,oy:sq.oy,cw:w,ch:h,cap}; save(); traceNeuve=traceCible; cartesTraces(); traceNeuve=null; pv();
   }catch(err){ toast(err&&err.message==='vide'?'Aucune trace trouvée sur cette capture.':'Image illisible ('+(err&&err.message||'erreur')+').'); }
   busy(false);
 };
+/* ---------- éditeur de trace : ajouter un tracé à la main, effacer, sur la capture d'origine ---------- */
+const ED={k:null,cw:0,ch:0,cap:null,pix:null,hist:[],outil:'crayon',voirCap:true,trait:null,vue:null};
+async function ouvrirEditeur(k,source){
+  const tr=source||S.traces[k];
+  // espace de travail : la capture entière si on l'a, sinon le cadre de la trace (ou un cadre vierge)
+  if(tr&&tr.cap){ await chargerBmp(tr.cap); }
+  const cap=tr&&tr.cap&&BMP[tr.cap]?tr.cap:null;
+  ED.k=k; ED.cap=cap; ED.hist=[]; ED.outil='crayon';
+  ED.cw=cap?(tr.cw||BMP[cap].width):(tr?tr.W:800); ED.ch=cap?(tr.ch||BMP[cap].height):(tr?tr.H:1000);
+  ED.pix=new Set();
+  if(tr) for(let i=0;i<tr.pts.length;i+=2){ const x=tr.pts[i]+(cap?(tr.ox||0):0), y=tr.pts[i+1]+(cap?(tr.oy||0):0); ED.pix.add(y*ED.cw+x); }
+  ED.voirCap=!!cap; $('edCapture').style.display=cap?'':'none';
+  majOutils(); $('editeur').classList.add('on'); document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>{ dimEditeur(); rendreEditeur(); });
+}
+function fermerEditeur(){ $('editeur').classList.remove('on'); document.body.style.overflow=''; }
+function majOutils(){
+  $('edCrayon').classList.toggle('on',ED.outil==='crayon'); $('edGomme').classList.toggle('on',ED.outil==='gomme');
+  $('edCapture').classList.toggle('on',ED.voirCap); $('edRetour').disabled=!ED.hist.length;
+  $('edAide').textContent=ED.outil==='crayon'?'Dessine du doigt pour ajouter un tracé. Il s\'accroche tout seul à la trace s\'il démarre ou finit près d\'elle.':'Passe le doigt sur les morceaux à retirer.';
+}
+function dimEditeur(){
+  const z=$('edZone'), c=$('edCan'), r=z.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1);
+  c.width=Math.round(r.width*dpr); c.height=Math.round(r.height*dpr);
+  const m=12*dpr, k=Math.min((c.width-2*m)/ED.cw,(c.height-2*m)/ED.ch);
+  ED.vue={k,dx:(c.width-ED.cw*k)/2,dy:(c.height-ED.ch*k)/2,dpr};
+}
+function rendreEditeur(){
+  const c=$('edCan'), g=c.getContext('2d'), v=ED.vue; if(!v) return;
+  g.fillStyle='#0b1620'; g.fillRect(0,0,c.width,c.height);
+  if(ED.cap&&ED.voirCap){ g.globalAlpha=0.55; g.drawImage(BMP[ED.cap],v.dx,v.dy,ED.cw*v.k,ED.ch*v.k); g.globalAlpha=1; }
+  else { g.strokeStyle='#2c3d4a'; g.strokeRect(v.dx,v.dy,ED.cw*v.k,ED.ch*v.k); }
+  const W=ED.cw, lw=Math.max(2.5*v.dpr,1.2*v.k);
+  g.save(); g.lineCap='round'; g.lineJoin='round';
+  for(const [col,lar] of [['#091620',lw+3*v.dpr],['#FFD84D',lw]]){
+    g.strokeStyle=col; g.lineWidth=lar; g.beginPath();
+    for(const p of ED.pix){ const x=p%W, y=(p/W)|0, X=v.dx+(x+.5)*v.k, Y=v.dy+(y+.5)*v.k; let seul=true;
+      for(const [ex,ey] of [[1,0],[-1,1],[0,1],[1,1]]){ if(ED.pix.has((y+ey)*W+x+ex)){ g.moveTo(X,Y); g.lineTo(v.dx+(x+ex+.5)*v.k,v.dy+(y+ey+.5)*v.k); seul=false; } }
+      if(seul){ g.moveTo(X,Y); g.lineTo(X+0.01,Y); } }
+    g.stroke(); }
+  g.restore();
+  if(ED.trait&&ED.outil==='gomme'&&ED.trait.dernier){ const [x,y]=ED.trait.dernier; g.strokeStyle='#fff'; g.lineWidth=1.5*v.dpr; g.beginPath(); g.arc(v.dx+x*v.k,v.dy+y*v.k,rayonGomme()*v.k,0,7); g.stroke(); }
+}
+const rayonGomme=()=>Math.max(4,Math.round(Math.max(ED.cw,ED.ch)*0.018));
+const rayonAimant=()=>Math.max(6,Math.round(Math.max(ED.cw,ED.ch)*0.035));
+function versTrace(e){ const r=$('edCan').getBoundingClientRect(), v=ED.vue;
+  const X=(e.clientX-r.left)*v.dpr, Y=(e.clientY-r.top)*v.dpr;
+  return [Math.max(0,Math.min(ED.cw-1,Math.round((X-v.dx)/v.k))), Math.max(0,Math.min(ED.ch-1,Math.round((Y-v.dy)/v.k)))]; }
+function ligneEd(x0,y0,x1,y1,set){ const W=ED.cw; let dx=Math.abs(x1-x0), dy=-Math.abs(y1-y0), sx=x0<x1?1:-1, sy=y0<y1?1:-1, err=dx+dy;
+  for(;;){ set.add(y0*W+x0); if(x0===x1&&y0===y1) break; const e2=2*err; if(e2>=dy){err+=dy;x0+=sx;} if(e2<=dx){err+=dx;y0+=sy;} } }
+function plusProche(x,y,R,exclure){ const W=ED.cw; let best=null, bd=R*R+1;
+  for(let yy=Math.max(0,y-R);yy<=Math.min(ED.ch-1,y+R);yy++) for(let xx=Math.max(0,x-R);xx<=Math.min(W-1,x+R);xx++){
+    const p=yy*W+xx; if(!ED.pix.has(p)||(exclure&&exclure.has(p))) continue; const d=(xx-x)**2+(yy-y)**2; if(d<bd){bd=d; best=[xx,yy];} }
+  return best; }
+function gommer(x,y){ const R=rayonGomme(), W=ED.cw;
+  for(let yy=Math.max(0,y-R);yy<=Math.min(ED.ch-1,y+R);yy++) for(let xx=Math.max(0,x-R);xx<=Math.min(W-1,x+R);xx++)
+    if((xx-x)**2+(yy-y)**2<=R*R) ED.pix.delete(yy*W+xx); }
+let edRaf=0; const edRedessine=()=>{ if(!edRaf) edRaf=requestAnimationFrame(()=>{ edRaf=0; rendreEditeur(); }); };
+$('edCan').addEventListener('pointerdown',e=>{
+  e.preventDefault(); $('edCan').setPointerCapture(e.pointerId);
+  ED.hist.push(new Set(ED.pix)); if(ED.hist.length>40) ED.hist.shift();
+  let [x,y]=versTrace(e);
+  if(ED.outil==='crayon'){
+    const nouveau=new Set(), a=plusProche(x,y,rayonAimant());          // aimant : le tracé part de la trace existante
+    if(a){ ligneEd(a[0],a[1],x,y,nouveau); }
+    nouveau.add(y*ED.cw+x); for(const p of nouveau) ED.pix.add(p);
+    ED.trait={der:[x,y],nouveau};
+  } else { gommer(x,y); ED.trait={dernier:[x,y]}; }
+  majOutils(); edRedessine();
+});
+$('edCan').addEventListener('pointermove',e=>{
+  if(!ED.trait) return; e.preventDefault();
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  for(const ev of evs){ const [x,y]=versTrace(ev);
+    if(ED.outil==='crayon'){ const [px,py]=ED.trait.der; const seg=new Set(); ligneEd(px,py,x,y,seg); for(const p of seg){ ED.pix.add(p); ED.trait.nouveau.add(p); } ED.trait.der=[x,y]; }
+    else { const [px,py]=ED.trait.dernier, n=Math.max(1,Math.ceil(Math.hypot(x-px,y-py)/2)); for(let t=1;t<=n;t++) gommer(Math.round(px+(x-px)*t/n),Math.round(py+(y-py)*t/n)); ED.trait.dernier=[x,y]; } }
+  edRedessine();
+});
+const finTrait=e=>{
+  if(!ED.trait) return;
+  if(ED.outil==='crayon'){ const [x,y]=ED.trait.der, a=plusProche(x,y,rayonAimant(),ED.trait.nouveau);   // aimant à l'arrivée aussi
+    if(a){ const seg=new Set(); ligneEd(x,y,a[0],a[1],seg); for(const p of seg) ED.pix.add(p); } }
+  ED.trait=null; edRedessine();
+};
+$('edCan').addEventListener('pointerup',finTrait); $('edCan').addEventListener('pointercancel',finTrait);
+$('edCrayon').onclick=()=>{ ED.outil='crayon'; majOutils(); };
+$('edGomme').onclick=()=>{ ED.outil='gomme'; majOutils(); };
+$('edCapture').onclick=()=>{ ED.voirCap=!ED.voirCap; majOutils(); rendreEditeur(); };
+$('edRetour').onclick=()=>{ if(!ED.hist.length) return; ED.pix=ED.hist.pop(); majOutils(); rendreEditeur(); };
+$('edVider').onclick=()=>{ if(!ED.pix.size) return; ED.hist.push(new Set(ED.pix)); ED.pix.clear(); majOutils(); rendreEditeur(); };
+$('edAnnuler').onclick=()=>{ if(ED.hist.length) confirmer('Abandonner les retouches ?','La trace restera comme avant.','Abandonner',fermerEditeur); else fermerEditeur(); };
+$('edValider').onclick=()=>{
+  if(ED.pix.size<20){ toast('La trace est trop courte.'); return; }
+  const W=ED.cw; let x0=1e9,y0=1e9,x1=-1,y1=-1;
+  for(const p of ED.pix){ const x=p%W, y=(p/W)|0; if(x<x0)x0=x; if(y<y0)y0=y; if(x>x1)x1=x; if(y>y1)y1=y; }
+  const ox=x0-1, oy=y0-1, pts=[]; for(const p of ED.pix){ pts.push(p%W-ox,((p/W)|0)-oy); }
+  const ancien=S.traces[ED.k];
+  S.traces[ED.k]={pts,W:x1-x0+3,H:y1-y0+3,ox,oy,cw:ED.cw,ch:ED.ch,cap:ED.cap||(ancien&&ancien.cap)||null};
+  if(!ED.cap){ S.traces[ED.k].ox=0; S.traces[ED.k].oy=0; S.traces[ED.k].cw=x1-x0+3; S.traces[ED.k].ch=y1-y0+3; }
+  if(S.sansTrace){ S.sansTrace=false; remplir(); }
+  save(); fermerEditeur(); traceNeuve=ED.k; cartesTraces(); traceNeuve=null; footer(); pv(); toast('Trace mise à jour.');
+};
+window.addEventListener('resize',()=>{ if($('editeur').classList.contains('on')){ dimEditeur(); rendreEditeur(); } });
+
 let dernierTitre='';
 $('titre').addEventListener('input',e=>{
   const g=$('pv1').getContext('2d');
@@ -1386,6 +2149,14 @@ for(const id of ['hh','mm','ss']) $(id).addEventListener('input',e=>{
   let v=e.target.value.replace(/\D/g,'').slice(0,2); const max=id==='hh'?99:59; if(v!==''&&+v>max) v=String(max);
   e.target.value=v; S[id]=v; save(); footer(); pv();
 });
+$('sansTrace').onchange=e=>{ S.sansTrace=e.target.checked; save(); remplir(); footer(); pv(); };
+$('annee').onchange=e=>{ S.annee=e.target.checked; save(); remplir(); pv(); };
+for(const el of document.querySelectorAll('#objBox input')) el.addEventListener('input',e=>{
+  if(e.target.inputMode==='decimal'){ const v=e.target.value.replace(/[^0-9.,]/g,''); if(v!==e.target.value) e.target.value=v; }
+  S.objectifs=S.objectifs||{}; S.objectifs[e.target.dataset.o]=e.target.value; save(); pv(); });
+for(const el of document.querySelectorAll('#chiffresBox input')) el.addEventListener('input',e=>{
+  const v=e.target.value.replace(/[^0-9.,]/g,''); if(v!==e.target.value) e.target.value=v;
+  S.chiffres=S.chiffres||{}; S.chiffres[e.target.dataset.c]=v; save(); pv(); });
 $('dist').addEventListener('input',e=>{S.dist=e.target.value.replace(/[^0-9.,]/g,''); if(S.dist!==e.target.value) e.target.value=S.dist; save(); pv();});
 $('sous').onchange=e=>{S.sous=e.target.value; $('sousLibre').style.display=S.sous==='__libre'?'block':'none'; save(); pv();};
 let dernierSous='';
@@ -1419,18 +2190,20 @@ $('fSl').onchange=async e=>{
   const files=[...e.target.files]; e.target.value='';
   const place=9-S.slides.length; if(files.length>place) toast(`Seulement ${place} photo${place>1?'s':''} ajoutée${place>1?'s':''} : 9 maximum.`);
   busy(true,'Ajout des photos…');
-  let ko=0; for(const f of files.slice(0,place)){ try{ const id=await importerPhoto(f); S.slides.push({id:uid(),photo:id,info:'photo',f:{},pos:'haut',flou:false,ox:0.5,oy:0.5}); }catch(err){ko++;} }
+  let ko=0; for(const f of files.slice(0,place)){ try{ const id=await importerPhoto(f); const nid=uid(); NOUVELLES.add(nid); S.slides.push({id:nid,photo:id,info:'photo',f:{},pos:'haut',flou:false,ox:0.5,oy:0.5}); }catch(err){ko++;} }
   if(ko) toast(`${ko} photo${ko>1?'s':''} n'a pas pu être lue.`);
   busy(false); save(); listeSlides(); footer();
 };
 let sortable=null;
+let NOUVELLES=new Set();
 function listeSlides(){
+  setTimeout(()=>NOUVELLES.clear(),0);
   const ul=$('slides'); ul.innerHTML='';
   const n=S.slides.length;
   $('count').textContent=`${n} / 9 photo${n>1?'s':''}`+(n>6?' · au-delà de 6, le post risque d\'être long à lire':'');
   $('dropSl').style.display=n>=9?'none':'block';
   S.slides.forEach((sl,i)=>{
-    const li=document.createElement('li'); li.className='scard'; li.dataset.id=sl.id;
+    const li=document.createElement('li'); li.className='scard'+(NOUVELLES.has(sl.id)?' neuf':''); li.dataset.id=sl.id; li.style.setProperty('--i',[...NOUVELLES].indexOf(sl.id));
     const img=document.createElement('img'); chargerBmp(sl.photo).then(()=>{ const b=BMP[sl.photo]; if(b){const c=OffscreenCanvasOr(112,140);drawPhoto(c.getContext('2d'),sl.photo,0,0,112,140);img.src=c.toDataURL('image/jpeg',.7);} });
     const head=document.createElement('div'); head.className='shead';
     head.innerHTML=`<div class="handle" aria-label="Déplacer"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></div>`;
@@ -1438,7 +2211,7 @@ function listeSlides(){
     const t=document.createElement('div'); t.className='t'; t.innerHTML=`<b>Slide ${i+2}</b><span>${INFO[sl.info].nom}</span>`; head.appendChild(t);
     const del=document.createElement('button'); del.className='icon'; del.setAttribute('aria-label','Supprimer la photo');
     del.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#ED4956" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
-    del.onclick=()=>confirmer('Supprimer cette photo ?','Elle sera retirée du carrousel avec les infos que tu y as mises.','Supprimer',()=>{S.slides.splice(i,1);save();listeSlides();footer();});
+    del.onclick=()=>confirmer('Supprimer cette photo ?','Elle sera retirée du carrousel avec les infos que tu y as mises.','Supprimer',()=>{ li.style.height=li.offsetHeight+'px'; li.classList.add('part'); setTimeout(()=>{S.slides.splice(i,1);save();listeSlides();footer();},280); });
     head.appendChild(del); li.appendChild(head);
     // choix de l'info
     const fs=document.createElement('div'); fs.className='fields';
@@ -1523,11 +2296,15 @@ function tientSurLaSlide(sl){
 
 /* ---------- écran 4 : aperçu façon Instagram ---------- */
 let canvases=[];
-const totalSlides=()=>S.slides.length+1+(S.finale?1:0);
+const avecChiffres=()=>!!MODCFG[S.module||'ironman'].slide2;
+const offC=()=>avecChiffres()?1:0;
+const totalSlides=()=>S.slides.length+1+offC()+(S.finale?1:0);
 function dessinerIndex(g,i){
   const total=totalSlides();
+  const o=offC();
   if(i===0) couverture(g,S);
-  else if(i<=S.slides.length) rendreSlide(g,S.slides[i-1],i===total-1);
+  else if(o&&i===1) (MODCFG[S.module].slide2==='objectifs'?slideObjectifsAuto:slideChiffres)(g,S,i===total-1);
+  else if(i<=S.slides.length+o) rendreSlide(g,S.slides[i-1-o],i===total-1);
   else slideFinale(g);
 }
 function construireCarrousel(){
@@ -1552,13 +2329,14 @@ function controles(){
     if(!S.finale){ const b=document.createElement('button'); b.className='btn sec2'; b.style.marginTop='14px'; b.textContent='Remettre la slide « Like & follow »';
       b.onclick=()=>{S.finale=true; save(); construireCarrousel();}; box.appendChild(b); }
     return; }
-  if(i>S.slides.length){
+  if(avecChiffres()&&i===1){ box.innerHTML=`<p class="hint" style="margin-top:6px">Slide 2 · ${MODCFG[S.module].slide2==='objectifs'?'tes objectifs':'les chiffres du mois'}. Pour les modifier, reviens à la première étape.</p>`; return; }
+  if(i>S.slides.length+offC()){
     box.innerHTML=`<p class="hint" style="margin-top:6px">Slide ${i+1} · dernière slide : invite à liker et à s'abonner.</p>`;
     const b=document.createElement('button'); b.className='btn sec2'; b.style.color='#ED4956'; b.style.marginTop='14px'; b.textContent='Retirer cette slide';
     b.onclick=()=>confirmer('Retirer la slide finale ?','Tu pourras la remettre depuis l\'aperçu.','Retirer',()=>{S.finale=false; S.cur=Math.max(0,i-1); save(); construireCarrousel();});
     box.appendChild(b); return;
   }
-  const sl=S.slides[i-1], t=INFO[sl.info].type;
+  const sl=S.slides[i-1-offC()], t=INFO[sl.info].type;
   const add=(html)=>{const d=document.createElement('div');d.innerHTML=html;box.appendChild(d.firstElementChild);};
   add(`<p class="hint" style="margin-top:6px">Slide ${i+1} · ${INFO[sl.info].nom}</p>`);
   if(t==='petite'||t==='liste'){
@@ -1576,7 +2354,7 @@ function controles(){
   const acts=document.createElement('div'); acts.className='acts';
   const mod=document.createElement('button'); mod.className='btn sec2'; mod.textContent='Modifier l\'info'; mod.onclick=()=>{go(2); setTimeout(()=>document.querySelector(`[data-id="${sl.id}"]`)?.scrollIntoView({block:'center'}),50);};
   const del=document.createElement('button'); del.className='btn sec2'; del.style.color='#ED4956'; del.textContent='Supprimer la slide';
-  del.onclick=()=>confirmer('Supprimer cette slide ?','La photo et son info seront retirées du carrousel.','Supprimer',()=>{S.slides.splice(i-1,1); S.cur=Math.max(0,i-1); save(); if(!S.slides.length) go(2); else construireCarrousel();});
+  del.onclick=()=>confirmer('Supprimer cette slide ?','La photo et son info seront retirées du carrousel.','Supprimer',()=>{S.slides.splice(i-1-offC(),1); S.cur=Math.max(0,i-1); save(); if(!S.slides.length) go(2); else construireCarrousel();});
   acts.appendChild(mod); acts.appendChild(del); box.appendChild(acts);
 }
 
@@ -1628,7 +2406,7 @@ function confirmer(t,p,ok,fn){
   $('mOk').onclick=()=>{$('modal').classList.remove('on'); fn();}; $('mNo').onclick=()=>$('modal').classList.remove('on');
 }
 $('trash').onclick=()=>confirmer('Supprimer le brouillon ?','Les photos, les traces et les textes de ce post seront effacés. Cette action est définitive.','Supprimer',async()=>{
-  const m=S.module||'ironman', ids=[S.fond&&S.fond.id,...S.slides.map(x=>x.photo)].filter(Boolean);
+  const m=S.module||'ironman', ids=[S.fond&&S.fond.id,...S.slides.map(x=>x.photo),...Object.values(S.traces).map(t=>t&&t.cap)].filter(Boolean);
   await del(MODCFG[m].cle); for(const id of ids){ await del('photo:'+id); delete BMP[id]; }
   S=vide(m); STATES[m]=S; remplir(); go(0); accueil(); toast('Brouillon supprimé.');
 });
@@ -1636,11 +2414,31 @@ $('back').onclick=()=>{ if(S.step===0){ save(); accueil(); } else go(S.step-1); 
 
 function remplir(){
   const cfg=MODCFG[S.module||'ironman'];
-  $('titre').placeholder=cfg.titrePh; $('hintTraces').textContent=cfg.hintTraces; $('titreTraces').textContent=cfg.traces.length>1?'Tes traces Strava':'Ta trace Strava';
+  for(const sl of S.slides) if(!INFO[sl.info]){ sl.info='photo'; sl.f={}; }  // info retirée d'un module : la slide redevient « photo seule »
+  $('titre').placeholder=cfg.titrePh; $('hintTraces').textContent=cfg.hintTraces; $('titreTraces').textContent=cfg.traces.length>1?'Tes traces':'Ta trace';
   $('sous').innerHTML=cfg.sous.map(o=>`<option>${o}</option>`).join('')+'<option value="__libre">Autre (je l\'écris)</option>';
   const en=!!cfg.entr, sp=SPORTS[S.module];
   $('hNom').textContent=en?'Nom de la séance':'Nom de la course'; $('hChrono').textContent=en?'Durée de la séance':'Ton chrono';
   $('distBox').style.display=en?'block':'none';
+  $('sansTraceBox').style.display=en?'flex':'none'; $('sansTrace').checked=!!S.sansTrace;
+  $('traces').style.display=en&&S.sansTrace?'none':'';
+  const mo=!!cfg.slide2, ch=cfg.slide2==='chiffres', ob=cfg.slide2==='objectifs';
+  $('secTraces').style.display=cfg.traces.length?'':'none';
+  $('timeBox').style.display=mo?'none':''; $('chiffresBox').style.display=ch?'block':'none'; $('objBox').style.display=ob?'block':'none';
+  $('annee').checked=!!S.annee; $('cRaBox').style.display=S.annee?'':'none';
+  if(ch&&S.annee) $('titre').placeholder=anneeDe(S)+' Recap';
+  if(ch){ $('hChrono').textContent=S.annee?'Les chiffres de l\'année':'Les chiffres du mois'; for(const el of document.querySelectorAll('#chiffresBox input')) el.value=(S.chiffres||{})[el.dataset.c]||''; }
+  if(ob){ $('hChrono').textContent='Tes objectifs du mois'; for(const el of document.querySelectorAll('#objBox input')) el.value=(S.objectifs||{})[el.dataset.o]||''; }
+  $('hNom').textContent=ch?'Titre du récap chiffré':ob?'Titre du post':$('hNom').textContent;
+  const lab=document.querySelector('label[for="sous"]');
+  lab.textContent=mo?'Texte sous le titre':'Texte au-dessus du chrono';
+  // pour le récap, le texte doré va avec le titre ; sinon il reste avec le chrono
+  const bloc=[lab,$('sous'),$('sousLibre'),$('sousLim')];
+  if(mo) for(const el of bloc) $('hNom').parentNode.appendChild(el);
+  // texte doré imposé (récap chiffré, objectifs) : Émilie ne peut pas le changer
+  for(const el of bloc) el.style.display=''; $('sousLibre').style.display=S.sous==='__libre'?'block':'none';
+  if(cfg.sousFixe){ S.sous=cfg.sousFixe; for(const el of bloc) el.style.display='none'; }
+  else for(const el of bloc) $('chiffresBox').parentNode.insertBefore(el,$('chiffresBox'));
   if(en){ $('distLab').textContent=`Distance (${sp.unite==='m'?'en mètres':'en km'})`; $('dist').placeholder=sp.distPh; $('dist').value=S.dist||''; }
   $('titre').value=S.titre; dernierTitre=S.titre; $('hh').value=S.hh; $('mm').value=S.mm; $('ss').value=S.ss;
   const opts=[...$('sous').options].map(o=>o.value); $('sous').value=opts.includes(S.sous)?S.sous:cfg.sous[0];
